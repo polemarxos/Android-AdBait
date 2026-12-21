@@ -12,5 +12,5 @@ dependencyResolutionManagement {
         mavenCentral()
     }
 }
-rootProject.name = "Doloma"
+rootProject.name = "AdBait"
 include(":app")

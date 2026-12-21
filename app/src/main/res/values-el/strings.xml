@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="app_name">Δόλωμα</string>
+    <string name="app_name">AdBait</string>
 
     <string name="tab_test">Έλεγχος</string>
     <string name="tab_ads">Διαφημίσεις</string>
@@ -8,7 +8,7 @@
     <string name="tab_settings">Ρυθμίσεις</string>
 
     <string name="warn_title">Μην εμπιστεύεστε αυτές τις διαφημίσεις</string>
-    <string name="warn_text">Η εφαρμογή φορτώνει επίτηδες πραγματικές διαφημίσεις και trackers, για να δει αν τα σταματά το ad blocker σας.\n\nΌ,τι δείχνει μια διαφήμιση εδώ μπορεί να είναι ψεύτικο ή επικίνδυνο. Μην το πατάτε, μην εγκαθιστάτε τίποτα, μην πληρώνετε και μη γράφετε προσωπικά στοιχεία, κωδικούς ή PIN.\n\nΤο ίδιο το Δόλωμα δεν ζητά ποτέ τίποτα από αυτά.</string>
+    <string name="warn_text">Η εφαρμογή φορτώνει επίτηδες πραγματικές διαφημίσεις και trackers, για να δει αν τα σταματά το ad blocker σας.\n\nΌ,τι δείχνει μια διαφήμιση εδώ μπορεί να είναι ψεύτικο ή επικίνδυνο. Μην το πατάτε, μην εγκαθιστάτε τίποτα, μην πληρώνετε και μη γράφετε προσωπικά στοιχεία, κωδικούς ή PIN.\n\nΤο ίδιο το AdBait δεν ζητά ποτέ τίποτα από αυτά.</string>
     <string name="warn_short">Οι διαφημίσεις εδώ είναι δόλωμα για το ad blocker σας. Μην τις πατάτε και μην εγκαθιστάτε, πληρώνετε ή γράφετε τίποτα από όσα ζητούν.</string>
     <string name="warn_check">Κατάλαβα</string>
     <string name="warn_ok">Συνέχεια</string>
@@ -57,7 +57,7 @@
     <string name="cancel">Άκυρο</string>
     <string name="delete">Διαγραφή</string>
 
-    <string name="report_title">Δόλωμα — αναφορά ελέγχου ad blocker</string>
+    <string name="report_title">AdBait — αναφορά ελέγχου ad blocker</string>
     <string name="report_date">Ημερομηνία</string>
     <string name="report_app">Εφαρμογή</string>
     <string name="report_phone">Κινητό</string>
@@ -124,10 +124,10 @@
     <string name="update_failed">Η ενημέρωση απέτυχε: %1$s</string>
     <string name="update">Ενημέρωση</string>
     <string name="later">Αργότερα</string>
-    <string name="allow_install">Επιτρέψτε στο Δόλωμα να εγκαθιστά ενημερώσεις και πατήστε ξανά Ενημέρωση.</string>
+    <string name="allow_install">Επιτρέψτε στο AdBait να εγκαθιστά ενημερώσεις και πατήστε ξανά Ενημέρωση.</string>
     <string name="about">Σχετικά</string>
     <string name="version">Έκδοση %1$s</string>
-    <string name="about_text">Το Δόλωμα ελέγχει πόσο καλά δουλεύει το ad blocker σας: του βάζει μπροστά πραγματικές διαφημίσεις και trackers, μαζί με τα κόλπα που χρησιμοποιούν οι εφαρμογές για να περάσουν από τα VPN ad blockers, και δίνει βαθμό και αναφορά. Δείχνει μόνο δοκιμαστικές διαφημίσεις της Google και δεν συλλέγει τίποτα για εσάς.</string>
+    <string name="about_text">Το AdBait ελέγχει πόσο καλά δουλεύει το ad blocker σας: του βάζει μπροστά πραγματικές διαφημίσεις και trackers, μαζί με τα κόλπα που χρησιμοποιούν οι εφαρμογές για να περάσουν από τα VPN ad blockers, και δίνει βαθμό και αναφορά. Δείχνει μόνο δοκιμαστικές διαφημίσεις της Google και δεν συλλέγει τίποτα για εσάς.</string>
     <string name="website">Περισσότερες εφαρμογές: polemarxos.github.io</string>
     <string name="source_code">Κώδικας στο GitHub</string>
     <string name="error_log">Αρχείο σφαλμάτων</string>

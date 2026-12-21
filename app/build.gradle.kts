@@ -8,11 +8,11 @@ val appVersion = "1.0.0"
 val appVersionCode = 10000
 
 android {
-    namespace = "com.polemarxos.doloma"
+    namespace = "com.polemarxos.adbait"
     compileSdk = 36
 
     defaultConfig {
-        applicationId = "com.polemarxos.doloma"
+        applicationId = "com.polemarxos.adbait"
         minSdk = 29
         targetSdk = 36
         versionCode = appVersionCode
@@ -22,9 +22,9 @@ android {
     signingConfigs {
         create("release") {
             storeFile = rootProject.file("keystore/release.jks")
-            storePassword = "doloma2026"
-            keyAlias = "doloma"
-            keyPassword = "doloma2026"
+            storePassword = "adbait2026"
+            keyAlias = "adbait"
+            keyPassword = "adbait2026"
         }
     }
 

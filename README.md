@@ -1,4 +1,4 @@
-# Doloma
+# AdBait
 
 An Android app that tests how well your ad blocker works — especially VPN-based ad blockers such as Aspida, AdGuard, NetGuard or DNS filters.
 

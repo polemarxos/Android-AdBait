@@ -37,7 +37,7 @@ jobs:
         run: |
           ./gradlew --no-daemon testDebugUnitTest lintDebug assembleRelease
           mkdir dist
-          cp app/build/outputs/apk/release/app-release.apk dist/Doloma.apk
+          cp app/build/outputs/apk/release/app-release.apk dist/AdBait.apk
           (cd dist && sha256sum *.apk > SHA256SUMS.txt)
           ls -la dist
 
@@ -79,8 +79,8 @@ jobs:
             ' CHANGES.md > notes.md
             sed -i '1i ## What'"'"'s new' notes.md
             printf '\nNeeds Android 10 or newer. Once installed, the app finds and installs new versions by itself.\n' >> notes.md
-            gh release create "$tag" --target "$GITHUB_SHA" --title "Doloma $VERSION" \
-              --notes-file notes.md --draft dist/Doloma.apk dist/SHA256SUMS.txt
+            gh release create "$tag" --target "$GITHUB_SHA" --title "AdBait $VERSION" \
+              --notes-file notes.md --draft dist/AdBait.apk dist/SHA256SUMS.txt
           else
             echo "Found an unpublished draft of $tag – publishing it"
           fi

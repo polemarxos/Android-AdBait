@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="app_name">Doloma</string>
+    <string name="app_name">AdBait</string>
 
     <string name="tab_test">Test</string>
     <string name="tab_ads">Ads</string>
@@ -8,7 +8,7 @@
     <string name="tab_settings">Settings</string>
 
     <string name="warn_title">Don\'t trust these ads</string>
-    <string name="warn_text">This app loads real ads and trackers on purpose, to see whether your ad blocker stops them.\n\nAnything an ad shows here may be fake or dangerous. Don\'t tap it, don\'t install anything, don\'t pay and don\'t type any personal details, passwords or codes.\n\nDoloma itself never asks for any of that.</string>
+    <string name="warn_text">This app loads real ads and trackers on purpose, to see whether your ad blocker stops them.\n\nAnything an ad shows here may be fake or dangerous. Don\'t tap it, don\'t install anything, don\'t pay and don\'t type any personal details, passwords or codes.\n\nAdBait itself never asks for any of that.</string>
     <string name="warn_short">The ads here are bait for your ad blocker. Don\'t tap them, and don\'t install, pay or type anything they ask for.</string>
     <string name="warn_check">I understand</string>
     <string name="warn_ok">Continue</string>
@@ -57,7 +57,7 @@
     <string name="cancel">Cancel</string>
     <string name="delete">Delete</string>
 
-    <string name="report_title">Doloma — ad blocker test report</string>
+    <string name="report_title">AdBait — ad blocker test report</string>
     <string name="report_date">Date</string>
     <string name="report_app">App</string>
     <string name="report_phone">Phone</string>
@@ -124,10 +124,10 @@
     <string name="update_failed">The update failed: %1$s</string>
     <string name="update">Update</string>
     <string name="later">Later</string>
-    <string name="allow_install">Allow Doloma to install updates, then tap Update again.</string>
+    <string name="allow_install">Allow AdBait to install updates, then tap Update again.</string>
     <string name="about">About</string>
     <string name="version">Version %1$s</string>
-    <string name="about_text">Doloma checks how well your ad blocker works: it puts real ads and trackers in front of it, together with the tricks apps use to get past VPN ad blockers, and gives a score and a report. It only shows Google\'s test ads and never collects anything about you.</string>
+    <string name="about_text">AdBait checks how well your ad blocker works: it puts real ads and trackers in front of it, together with the tricks apps use to get past VPN ad blockers, and gives a score and a report. It only shows Google\'s test ads and never collects anything about you.</string>
     <string name="website">More apps: polemarxos.github.io</string>
     <string name="source_code">Source code on GitHub</string>
     <string name="error_log">Error log</string>
