@@ -61,6 +61,11 @@ A page full of live ads: three banner sizes, full-screen and rewarded ads (only 
 
 **https://polemarxos.github.io/adbait/** runs the same ad, tracker and ad-script tests in any browser, plus *hidden ad boxes* (element hiding of extensions like uBlock Origin) and *encrypted DNS*. It gives a score, a report and a report for AI, and sends the results nowhere.
 
+<p align="center">
+  <img src="docs/web-1.png" width="400" alt="Browser test, start">
+  <img src="docs/web-2.png" width="400" alt="Browser test, results">
+</p>
+
 The page reads [`targets.json`](targets.json) from this repository every time it opens, so it always uses the app's current lists. A unit test rewrites `targets.json` whenever the app's lists change. The page source is [`web/index.template.html`](web/index.template.html).
 
 ## Privacy
