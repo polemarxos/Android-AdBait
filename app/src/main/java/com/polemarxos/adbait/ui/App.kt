@@ -49,7 +49,7 @@ enum class Tab { TEST, ADS, REPORTS, SETTINGS }
 fun App(actions: Actions, language: String, aspidaInstalled: Boolean, startTab: Tab = Tab.TEST, vpnOverride: Boolean? = null) {
     val settings by Prefs.settings.collectAsState()
     var tab by rememberSaveable(startTab) { mutableStateOf(startTab) }
-    var report by remember { mutableStateOf<Run?>(null) }
+    var report by remember { mutableStateOf<Pair<Run, Boolean>?>(null) }
     val vpnOn = vpnOverride ?: rememberVpnOn()
     Scaffold(
         topBar = { TopAppBar(title = { Text(stringResource(R.string.app_name), fontWeight = FontWeight.Bold) }) },
@@ -69,15 +69,15 @@ fun App(actions: Actions, language: String, aspidaInstalled: Boolean, startTab: 
     ) { pad ->
         Column(Modifier.fillMaxSize().padding(pad)) {
             when (tab) {
-                Tab.TEST -> TestScreen(actions, vpnOn, aspidaInstalled) { report = it }
+                Tab.TEST -> TestScreen(actions, vpnOn, aspidaInstalled) { r, ai -> report = r to ai }
                 // The ads only load after the warning was accepted.
                 Tab.ADS -> if (settings.warningAccepted) AdsScreen(actions)
-                Tab.REPORTS -> ReportsScreen { report = it }
+                Tab.REPORTS -> ReportsScreen { report = it to false }
                 Tab.SETTINGS -> SettingsScreen(actions, language)
             }
         }
     }
-    report?.let { ReportDialog(it, actions) { report = null } }
+    report?.let { (r, ai) -> ReportDialog(r, actions, ai) { report = null } }
     if (!settings.warningAccepted) WarningDialog()
     UpdateDialog()
 }

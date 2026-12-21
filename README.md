@@ -23,6 +23,12 @@ A test counts as *blocked* when the name lookup gives 0.0.0.0 / a local address 
 
 The report lists every test (✔ blocked, ✘ got through, – skipped) and what to change in the blocker for each thing that got through.
 
+**Report for AI** — for ad blocker developers: an English report to paste into an AI chat. It lists every ad that got through with its full address, explains exactly how each test works and what counts as blocked, and asks the AI for code-level fixes ordered by impact.
+
+## Test a computer too
+
+**https://polemarxos.github.io/adbait/** runs the same ad, tracker and ad-script tests in any browser (plus hidden ad boxes and encrypted DNS), with a score, a report and a report for AI. The page reads `targets.json` from this repository, so it always uses the app's current lists. The page source is `web/index.template.html`.
+
 ## Screens
 
 - **Test** – start the test, score, results per group.

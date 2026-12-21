@@ -50,6 +50,10 @@
     <string name="outcome_skipped">Παραλείφθηκε</string>
 
     <string name="show_report">Αναφορά κειμένου</string>
+    <string name="report_ai">Αναφορά για AI</string>
+    <string name="report_ai_hint">Για developers: επικολλήστε τη σε μια συνομιλία με AI για να πάρετε ακριβείς διορθώσεις για το ad blocker. Είναι στα αγγλικά και εξηγεί πώς λειτουργεί κάθε έλεγχος.</string>
+    <string name="report_btn">Αναφορά</string>
+    <string name="report_ai_btn">Για AI</string>
     <string name="copy">Αντιγραφή</string>
     <string name="share">Κοινοποίηση</string>
     <string name="copied">Αντιγράφηκε</string>
@@ -128,6 +132,7 @@
     <string name="about">Σχετικά</string>
     <string name="version">Έκδοση %1$s</string>
     <string name="about_text">Το AdBait ελέγχει πόσο καλά δουλεύει το ad blocker σας: του βάζει μπροστά πραγματικές διαφημίσεις και trackers, μαζί με τα κόλπα που χρησιμοποιούν οι εφαρμογές για να περάσουν από τα VPN ad blockers, και δίνει βαθμό και αναφορά. Δείχνει μόνο δοκιμαστικές διαφημίσεις της Google και δεν συλλέγει τίποτα για εσάς.</string>
+    <string name="web_test">Έλεγχος browser στον υπολογιστή: polemarxos.github.io/adbait</string>
     <string name="website">Περισσότερες εφαρμογές: polemarxos.github.io</string>
     <string name="source_code">Κώδικας στο GitHub</string>
     <string name="error_log">Αρχείο σφαλμάτων</string>

@@ -17,6 +17,7 @@ import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.DeleteOutline
 import androidx.compose.material3.AlertDialog
+import androidx.compose.material3.FilterChip
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
@@ -38,6 +39,7 @@ import com.polemarxos.adbait.R
 import com.polemarxos.adbait.core.Run
 import com.polemarxos.adbait.core.Score
 import com.polemarxos.adbait.data.History
+import com.polemarxos.adbait.export.AiReport
 import com.polemarxos.adbait.export.TextReport
 
 @Composable
@@ -85,16 +87,25 @@ fun ReportsScreen(onOpen: (Run) -> Unit) {
 }
 
 @Composable
-fun ReportDialog(run: Run, actions: Actions, onClose: () -> Unit) {
+fun ReportDialog(run: Run, actions: Actions, startAi: Boolean = false, onClose: () -> Unit) {
     val context = LocalContext.current
-    val text = remember(run) { TextReport.build(context, run) }
+    var ai by remember(run) { mutableStateOf(startAi) }
+    val text = remember(run, ai) { if (ai) AiReport.build(context, run) else TextReport.build(context, run) }
     AlertDialog(
         onDismissRequest = onClose,
-        title = { Text(stringResource(R.string.show_report)) },
+        title = { Text(stringResource(if (ai) R.string.report_ai else R.string.show_report)) },
         text = {
-            SelectionContainer {
-                Column(Modifier.heightIn(max = 480.dp).verticalScroll(rememberScrollState())) {
-                    Text(text, fontFamily = FontFamily.Monospace, style = MaterialTheme.typography.bodySmall)
+            Column {
+                Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                    FilterChip(selected = !ai, onClick = { ai = false }, label = { Text(stringResource(R.string.show_report)) })
+                    FilterChip(selected = ai, onClick = { ai = true }, label = { Text(stringResource(R.string.report_ai)) })
+                }
+                if (ai) Text(stringResource(R.string.report_ai_hint), style = MaterialTheme.typography.bodySmall,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant, modifier = Modifier.padding(vertical = 6.dp))
+                SelectionContainer {
+                    Column(Modifier.heightIn(max = 440.dp).verticalScroll(rememberScrollState())) {
+                        Text(text, fontFamily = FontFamily.Monospace, style = MaterialTheme.typography.bodySmall)
+                    }
                 }
             }
         },

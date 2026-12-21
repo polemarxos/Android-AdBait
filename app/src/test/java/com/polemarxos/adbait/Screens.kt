@@ -165,6 +165,9 @@ class Screens {
             shot.show(lang, dark, scale) { ReportDialog(Demo.run, NoActions) {} }
             shot.saveDialog("$tag-report")
             ShadowDialog.getLatestDialog()?.dismiss()
+            shot.show(lang, dark, scale) { ReportDialog(Demo.run, NoActions, startAi = true) {} }
+            shot.saveDialog("$tag-ai")
+            ShadowDialog.getLatestDialog()?.dismiss()
             shot.show(lang, dark, scale) { WarningDialog() }
             shot.saveDialog("$tag-warning")
             ShadowDialog.getLatestDialog()?.dismiss()

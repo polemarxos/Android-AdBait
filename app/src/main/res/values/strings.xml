@@ -50,6 +50,10 @@
     <string name="outcome_skipped">Skipped</string>
 
     <string name="show_report">Text report</string>
+    <string name="report_ai">Report for AI</string>
+    <string name="report_ai_hint">For developers: paste this into an AI chat to get exact fixes for the ad blocker. It is in English and lists how every test works.</string>
+    <string name="report_btn">Report</string>
+    <string name="report_ai_btn">For AI</string>
     <string name="copy">Copy</string>
     <string name="share">Share</string>
     <string name="copied">Copied</string>
@@ -128,6 +132,7 @@
     <string name="about">About</string>
     <string name="version">Version %1$s</string>
     <string name="about_text">AdBait checks how well your ad blocker works: it puts real ads and trackers in front of it, together with the tricks apps use to get past VPN ad blockers, and gives a score and a report. It only shows Google\'s test ads and never collects anything about you.</string>
+    <string name="web_test">Test a computer\'s browser: polemarxos.github.io/adbait</string>
     <string name="website">More apps: polemarxos.github.io</string>
     <string name="source_code">Source code on GitHub</string>
     <string name="error_log">Error log</string>

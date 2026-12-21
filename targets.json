@@ -1,0 +1,359 @@
+{
+  "app": "AdBait",
+  "version": "1.1.0",
+  "controls": [
+    {
+      "id": "c-gstatic",
+      "name": "Google connectivity check",
+      "url": "https://www.gstatic.com/generate_204"
+    },
+    {
+      "id": "c-wikipedia",
+      "name": "Wikipedia",
+      "url": "https://www.wikipedia.org/"
+    }
+  ],
+  "groups": {
+    "AD_NETWORKS": [
+      {
+        "id": "ad-adsense",
+        "name": "Google AdSense",
+        "url": "https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js"
+      },
+      {
+        "id": "ad-gpt",
+        "name": "Google Ad Manager (GPT)",
+        "url": "https://securepubads.g.doubleclick.net/tag/js/gpt.js"
+      },
+      {
+        "id": "ad-dclk",
+        "name": "DoubleClick",
+        "url": "https://googleads.g.doubleclick.net/pagead/id"
+      },
+      {
+        "id": "ad-dclk-static",
+        "name": "DoubleClick static",
+        "url": "https://static.doubleclick.net/instream/ad_status.js"
+      },
+      {
+        "id": "ad-gts",
+        "name": "Google Tag Services",
+        "url": "https://www.googletagservices.com/tag/js/gpt.js"
+      },
+      {
+        "id": "ad-adservice",
+        "name": "Google Ad Service",
+        "url": "https://adservice.google.com/adsid/integrator.js"
+      },
+      {
+        "id": "ad-gas",
+        "name": "Google Ads conversion",
+        "url": "https://www.googleadservices.com/pagead/conversion.js"
+      },
+      {
+        "id": "ad-amazon",
+        "name": "Amazon Ads",
+        "url": "https://c.amazon-adsystem.com/aax2/apstag.js"
+      },
+      {
+        "id": "ad-adnxs",
+        "name": "Xandr / AppNexus",
+        "url": "https://ib.adnxs.com/"
+      },
+      {
+        "id": "ad-criteo",
+        "name": "Criteo",
+        "url": "https://static.criteo.net/js/ld/publishertag.js"
+      },
+      {
+        "id": "ad-taboola",
+        "name": "Taboola",
+        "url": "https://cdn.taboola.com/"
+      },
+      {
+        "id": "ad-outbrain",
+        "name": "Outbrain",
+        "url": "https://widgets.outbrain.com/outbrain.js"
+      },
+      {
+        "id": "ad-pubmatic",
+        "name": "PubMatic",
+        "url": "https://ads.pubmatic.com/"
+      },
+      {
+        "id": "ad-rubicon",
+        "name": "Magnite / Rubicon",
+        "url": "https://fastlane.rubiconproject.com/"
+      },
+      {
+        "id": "ad-yahoo",
+        "name": "Yahoo Ads",
+        "url": "https://ads.yahoo.com/"
+      },
+      {
+        "id": "ad-medianet",
+        "name": "Media.net",
+        "url": "https://contextual.media.net/"
+      },
+      {
+        "id": "ad-popads",
+        "name": "PopAds",
+        "url": "https://www.popads.net/"
+      },
+      {
+        "id": "ad-propeller",
+        "name": "PropellerAds",
+        "url": "https://propellerads.com/"
+      },
+      {
+        "id": "ad-mgid",
+        "name": "MGID",
+        "url": "https://jsc.mgid.com/"
+      },
+      {
+        "id": "ad-fban",
+        "name": "Meta Audience Network",
+        "url": "https://an.facebook.com/"
+      },
+      {
+        "id": "ad-applovin",
+        "name": "AppLovin",
+        "url": "https://d.applovin.com/"
+      },
+      {
+        "id": "ad-unity",
+        "name": "Unity Ads",
+        "url": "https://auction.unityads.unity3d.com/"
+      },
+      {
+        "id": "ad-ironsource",
+        "name": "ironSource",
+        "url": "https://init.supersonicads.com/"
+      },
+      {
+        "id": "ad-vungle",
+        "name": "Liftoff / Vungle",
+        "url": "https://api.vungle.com/"
+      },
+      {
+        "id": "ad-chartboost",
+        "name": "Chartboost",
+        "url": "https://live.chartboost.com/"
+      },
+      {
+        "id": "ad-inmobi",
+        "name": "InMobi",
+        "url": "https://ads.inmobi.com/"
+      },
+      {
+        "id": "ad-adcolony",
+        "name": "AdColony",
+        "url": "https://adc3-launch.adcolony.com/"
+      },
+      {
+        "id": "ad-startio",
+        "name": "Start.io",
+        "url": "https://init.startappservice.com/"
+      },
+      {
+        "id": "ad-smaato",
+        "name": "Smaato",
+        "url": "https://soma.smaato.net/"
+      },
+      {
+        "id": "ad-mintegral",
+        "name": "Mintegral",
+        "url": "https://analytics.rayjump.com/"
+      }
+    ],
+    "TRACKERS": [
+      {
+        "id": "tr-ga",
+        "name": "Google Analytics",
+        "url": "https://www.google-analytics.com/analytics.js"
+      },
+      {
+        "id": "tr-gtm",
+        "name": "Google Tag Manager",
+        "url": "https://www.googletagmanager.com/gtag/js"
+      },
+      {
+        "id": "tr-firebase",
+        "name": "Firebase Analytics",
+        "url": "https://app-measurement.com/"
+      },
+      {
+        "id": "tr-crashlytics",
+        "name": "Crashlytics settings",
+        "url": "https://settings.crashlytics.com/"
+      },
+      {
+        "id": "tr-fbpixel",
+        "name": "Meta Pixel",
+        "url": "https://connect.facebook.net/en_US/fbevents.js"
+      },
+      {
+        "id": "tr-branch",
+        "name": "Branch",
+        "url": "https://api2.branch.io/"
+      },
+      {
+        "id": "tr-adjust",
+        "name": "Adjust",
+        "url": "https://app.adjust.com/"
+      },
+      {
+        "id": "tr-appsflyer",
+        "name": "AppsFlyer",
+        "url": "https://inapps.appsflyer.com/"
+      },
+      {
+        "id": "tr-mixpanel",
+        "name": "Mixpanel",
+        "url": "https://api.mixpanel.com/"
+      },
+      {
+        "id": "tr-segment",
+        "name": "Segment",
+        "url": "https://api.segment.io/"
+      },
+      {
+        "id": "tr-amplitude",
+        "name": "Amplitude",
+        "url": "https://api2.amplitude.com/"
+      },
+      {
+        "id": "tr-hotjar",
+        "name": "Hotjar",
+        "url": "https://script.hotjar.com/"
+      },
+      {
+        "id": "tr-comscore",
+        "name": "Comscore",
+        "url": "https://sb.scorecardresearch.com/"
+      },
+      {
+        "id": "tr-quantcast",
+        "name": "Quantcast",
+        "url": "https://pixel.quantserve.com/"
+      },
+      {
+        "id": "tr-bing",
+        "name": "Microsoft UET",
+        "url": "https://bat.bing.com/bat.js"
+      },
+      {
+        "id": "tr-yandex",
+        "name": "Yandex Metrica",
+        "url": "https://mc.yandex.ru/metrika/tag.js"
+      },
+      {
+        "id": "tr-tiktok",
+        "name": "TikTok Pixel",
+        "url": "https://analytics.tiktok.com/i18n/pixel/events.js"
+      },
+      {
+        "id": "tr-clarity",
+        "name": "Microsoft Clarity",
+        "url": "https://www.clarity.ms/tag/"
+      },
+      {
+        "id": "tr-newrelic",
+        "name": "New Relic browser",
+        "url": "https://js-agent.newrelic.com/"
+      },
+      {
+        "id": "tr-onesignal",
+        "name": "OneSignal",
+        "url": "https://onesignal.com/api/v1/sync/"
+      }
+    ],
+    "WEB_ADS": [
+      {
+        "id": "w-adsense",
+        "name": "AdSense in a web page",
+        "url": "https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js"
+      },
+      {
+        "id": "w-gpt",
+        "name": "Google Ad Manager in a web page",
+        "url": "https://securepubads.g.doubleclick.net/tag/js/gpt.js"
+      },
+      {
+        "id": "w-ima",
+        "name": "Video ads (Google IMA)",
+        "url": "https://imasdk.googleapis.com/js/sdkloader/ima3.js"
+      },
+      {
+        "id": "w-amazon",
+        "name": "Amazon Ads in a web page",
+        "url": "https://c.amazon-adsystem.com/aax2/apstag.js"
+      },
+      {
+        "id": "w-criteo",
+        "name": "Criteo in a web page",
+        "url": "https://static.criteo.net/js/ld/publishertag.js"
+      },
+      {
+        "id": "w-outbrain",
+        "name": "Outbrain widget",
+        "url": "https://widgets.outbrain.com/outbrain.js"
+      },
+      {
+        "id": "w-taboola",
+        "name": "Taboola widget",
+        "url": "https://cdn.taboola.com/libtrc/loader.js"
+      },
+      {
+        "id": "w-mgid",
+        "name": "MGID widget",
+        "url": "https://jsc.mgid.com/"
+      },
+      {
+        "id": "w-popads",
+        "name": "Pop-under ads",
+        "url": "https://c1.popads.net/pop.js"
+      },
+      {
+        "id": "w-fbpixel",
+        "name": "Meta Pixel in a web page",
+        "url": "https://connect.facebook.net/en_US/fbevents.js"
+      },
+      {
+        "id": "w-ga",
+        "name": "Google Analytics in a web page",
+        "url": "https://www.google-analytics.com/analytics.js"
+      },
+      {
+        "id": "w-gtm",
+        "name": "Google Tag Manager in a web page",
+        "url": "https://www.googletagmanager.com/gtag/js"
+      }
+    ],
+    "HTTPS_ONLY": [
+      {
+        "id": "h-prebid",
+        "name": "Prebid.js on jsDelivr",
+        "url": "https://cdn.jsdelivr.net/npm/prebid.js@11.60.0/dist/chunks/prebid-core.js"
+      },
+      {
+        "id": "h-fab",
+        "name": "Anti-adblock script (FuckAdBlock)",
+        "url": "https://cdn.jsdelivr.net/npm/fuckadblock@3.2.1/fuckadblock.js"
+      },
+      {
+        "id": "h-bab",
+        "name": "Anti-adblock script (BlockAdBlock)",
+        "url": "https://cdn.jsdelivr.net/npm/blockadblock@3.2.1/blockadblock.js"
+      }
+    ]
+  },
+  "shares": {
+    "AD_NETWORKS": 25,
+    "TRACKERS": 15,
+    "APP_ADS": 15,
+    "WEB_ADS": 15,
+    "BYPASS": 25,
+    "HTTPS_ONLY": 5
+  }
+}

@@ -72,6 +72,7 @@ fun SettingsScreen(actions: Actions, language: String) {
         SectionCard(stringResource(R.string.about)) {
             Text(stringResource(R.string.version, BuildConfig.VERSION_NAME), style = MaterialTheme.typography.titleSmall)
             Text(stringResource(R.string.about_text), style = MaterialTheme.typography.bodyMedium)
+            TextButton(onClick = { actions.openUrl("https://polemarxos.github.io/adbait/") }) { Text(stringResource(R.string.web_test)) }
             TextButton(onClick = { actions.openUrl("https://polemarxos.github.io") }) { Text(stringResource(R.string.website)) }
             TextButton(onClick = { actions.openUrl("https://github.com/${Updater.REPO}") }) { Text(stringResource(R.string.source_code)) }
             OutlinedButton(onClick = { Prefs.update { it.copy(warningAccepted = false) } }) { Text(stringResource(R.string.show_warning)) }

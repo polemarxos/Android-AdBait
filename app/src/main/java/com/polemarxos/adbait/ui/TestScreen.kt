@@ -6,6 +6,7 @@ import androidx.compose.animation.animateContentSize
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
@@ -21,6 +22,7 @@ import androidx.compose.material.icons.filled.ExpandLess
 import androidx.compose.material.icons.filled.ExpandMore
 import androidx.compose.material.icons.filled.PlayArrow
 import androidx.compose.material.icons.filled.Shield
+import androidx.compose.material.icons.filled.SmartToy
 import androidx.compose.material.icons.filled.VpnLock
 import androidx.compose.material3.Button
 import androidx.compose.material3.Icon
@@ -74,7 +76,7 @@ fun rememberVpnOn(): Boolean {
 }
 
 @Composable
-fun TestScreen(actions: Actions, vpnOn: Boolean, aspidaInstalled: Boolean, onReport: (Run) -> Unit) {
+fun TestScreen(actions: Actions, vpnOn: Boolean, aspidaInstalled: Boolean, onReport: (Run, Boolean) -> Unit) {
     val context = LocalContext.current
     val run = TestState.shown
     Column(
@@ -123,7 +125,7 @@ fun TestScreen(actions: Actions, vpnOn: Boolean, aspidaInstalled: Boolean, onRep
 }
 
 @Composable
-fun RunView(run: Run, onReport: (Run) -> Unit) {
+fun RunView(run: Run, onReport: (Run, Boolean) -> Unit) {
     val score = run.score
     SectionCard(null) {
         Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(16.dp)) {
@@ -142,10 +144,17 @@ fun RunView(run: Run, onReport: (Run) -> Unit) {
                 }
             }
         }
-        OutlinedButton(onClick = { onReport(run) }, Modifier.fillMaxWidth()) {
-            Icon(Icons.Filled.Description, null, Modifier.size(18.dp))
-            Spacer(Modifier.size(8.dp))
-            Text(stringResource(R.string.show_report))
+        Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+            OutlinedButton(onClick = { onReport(run, false) }, Modifier.weight(1f), contentPadding = PaddingValues(horizontal = 10.dp)) {
+                Icon(Icons.Filled.Description, null, Modifier.size(18.dp))
+                Spacer(Modifier.size(6.dp))
+                Text(stringResource(R.string.report_btn), maxLines = 1)
+            }
+            OutlinedButton(onClick = { onReport(run, true) }, Modifier.weight(1f), contentPadding = PaddingValues(horizontal = 10.dp)) {
+                Icon(Icons.Filled.SmartToy, null, Modifier.size(18.dp))
+                Spacer(Modifier.size(6.dp))
+                Text(stringResource(R.string.report_ai_btn), maxLines = 1)
+            }
         }
     }
     for (c in Category.entries) {

@@ -125,4 +125,27 @@ class CoreTests {
             if (lang == "el") assertTrue(text.contains("ΒΑΘΜΟΣ")) else assertTrue(text.contains("SCORE"))
         }
     }
+
+    @Test fun aiReport() {
+        val ctx = ApplicationProvider.getApplicationContext<android.content.Context>()
+        val text = com.polemarxos.adbait.export.AiReport.build(ctx, Demo.run)
+        assertTrue(text.contains("## Got through (10)"))
+        assertTrue(text.contains("https://cdn.taboola.com/"))
+        assertTrue(text.contains("Version Negotiation"))
+        assertTrue(text.contains("[b-ipv6]"))
+        assertFalse(text.contains("Αναφορά"))
+        // Every test has a method description and a target.
+        Demo.run.results.forEach { assertTrue(it.id, com.polemarxos.adbait.export.AiReport.method(it).length > 40) }
+    }
+
+    /** targets.json must match the app's lists; when it doesn't, the test writes the new file and fails once. */
+    @Test fun targetsJsonUpToDate() {
+        val file = java.io.File(System.getProperty("outDir") ?: "..", "targets.json")
+        val now = com.polemarxos.adbait.core.TargetsJson.build(BuildConfig.VERSION_NAME)
+        val old = if (file.exists()) file.readText() else ""
+        if (old != now) {
+            file.writeText(now)
+            org.junit.Assert.fail("targets.json was out of date and has been rewritten: commit it")
+        }
+    }
 }
