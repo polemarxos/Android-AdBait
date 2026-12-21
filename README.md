@@ -2,48 +2,81 @@
 
 # AdBait
 
-An Android app that tests how well your ad blocker works — especially VPN-based ad blockers such as Aspida, AdGuard, NetGuard or DNS filters.
+**How well does your ad blocker really work?** AdBait puts real ads, trackers and the tricks apps use to slip past VPN ad blockers in front of your blocker, then gives a **score from 0 to 100**, a **report** of what got through, and a **report for AI** that a developer can paste into an AI chat to get exact fixes.
 
-It puts real ads and trackers in front of the blocker, together with the tricks apps use to get past VPN ad blockers, and gives a **score from 0 to 100** and a **text report** that you can copy or share.
+Works with any blocker: VPN ad blockers (Aspida, AdGuard, Blokada, NetGuard, RethinkDNS…), Private DNS filters (AdGuard DNS, NextDNS…), Pi-hole and others.
 
-> ⚠ **Don't trust anything the ads in this app show.** They are bait for your ad blocker. Don't tap them, don't install anything, don't pay and don't type any personal details. The app only uses Google's public *test* ads and collects nothing about you.
+> ⚠ **Don't trust anything the ads in this app show.** They are bait for your ad blocker. Don't tap them, don't install anything, don't pay and don't type any personal details, passwords or codes. AdBait itself never asks for any of that. It only uses Google's public *test* ads and collects nothing about you.
+
+**[⬇ Download AdBait.apk (latest)](https://github.com/polemarxos/Android-AdBait/releases/latest/download/AdBait.apk)** · Android 10 or newer · the app updates itself
+
+**[🌐 Test a computer's browser](https://polemarxos.github.io/adbait/)** · same lists, runs in any browser
+
+<p align="center">
+  <img src="store/screenshots/1.png" width="240" alt="Test and score">
+  <img src="store/screenshots/2.png" width="240" alt="Ads page">
+  <img src="store/screenshots/3.png" width="240" alt="Reports">
+</p>
 
 ## What it tests
 
 | Group | Share of score | What |
 |---|---|---|
-| Ad networks | 25 % | 30 ad servers (Google, Amazon, Criteo, Taboola, AppLovin, Unity…) |
-| Trackers | 15 % | 20 analytics/tracking servers |
-| In-app ads | 15 % | Full-screen and rewarded test ads from the Google Mobile Ads SDK |
-| Ads in web pages | 15 % | 12 ad files loaded in a WebView (Chromium's own network stack) |
-| Tricks to get past the blocker | 25 % | DNS over HTTPS (by name and by IP), ad server at a DoH address, plain DNS to 8.8.8.8 / 1.1.1.1 / 9.9.9.9, DNS over TLS (853), IPv6, QUIC (UDP 443), going around the VPN, plain HTTP |
-| Ads on ordinary servers | 5 % | Ad and anti-adblock scripts on a public CDN — only HTTPS filtering can block these |
+| Ad networks | 25 % | 30 ad servers (Google, Amazon, Criteo, Taboola, Outbrain, AppLovin, Unity, ironSource…) |
+| Trackers | 15 % | 20 analytics and tracking servers (Google Analytics, Firebase, Meta Pixel, AppsFlyer, Adjust…) |
+| In-app ads | 15 % | Full-screen and rewarded test ads from the Google Mobile Ads SDK, the ad kit most apps use |
+| Ads in web pages | 15 % | 12 ad files loaded in a WebView (Chromium's own network stack, which may also use QUIC) |
+| Tricks to get past the blocker | 25 % | see below |
+| Ads on ordinary servers | 5 % | Ad and anti-adblock scripts on a public CDN: only HTTPS/URL filtering can block these, not DNS |
 
-A test counts as *blocked* when the name lookup gives 0.0.0.0 / a local address / no answer, or the connection fails. Names that no longer exist anywhere (checked with DNS over HTTPS) are skipped, not counted. Before the test, two normal sites are checked; with no internet the test stops instead of giving a false score.
+**Tricks to get past the blocker** — what an app can do when a VPN ad blocker is on:
 
-The report lists every test (✔ blocked, ✘ got through, – skipped) and what to change in the blocker for each thing that got through.
+- **DNS over HTTPS** — look up the ad server with its own encrypted DNS (by name: dns.google, cloudflare-dns.com, dns.quad9.net; and by IP: 8.8.8.8, 1.1.1.1), then connect straight to that address
+- **Plain DNS to public servers** — ask 8.8.8.8 / 1.1.1.1 / 9.9.9.9 directly on UDP port 53
+- **DNS over TLS** — port 853
+- **IPv6** — reach the ad server over IPv6, which some blockers don't route
+- **QUIC / HTTP/3** — UDP port 443
+- **Going around the VPN** — send traffic on the Wi-Fi / mobile network directly, when the VPN allows bypassing
+- **Plain HTTP** — an ad on port 80
 
-**Report for AI** — for ad blocker developers: an English report to paste into an AI chat. It lists every ad that got through with its full address, explains exactly how each test works and what counts as blocked, and asks the AI for code-level fixes ordered by impact.
+## How a test decides
+
+A test counts as **blocked** when the name lookup answers 0.0.0.0 / 127.x / a local address, gives no answer, or the connection fails. Any answer from the real server counts as **got through**.
+
+- Names that no longer exist anywhere (checked with DNS over HTTPS) are **skipped**, not counted against the blocker.
+- Before the test, two normal sites must load. With no internet, the test stops instead of giving a false score.
+- AdBait trusts user-installed certificates, so a blocker with HTTPS filtering gets a fair test, and the report says when HTTPS filtering was seen.
+
+## Reports
+
+- **Report** — every test (✔ blocked, ✘ got through, – skipped), the score of each group, and what to change in the blocker for each thing that got through. Greek or English, copy or share.
+- **Report for AI** — for ad blocker developers, always in English. It lists every ad that got through with its full address, explains exactly how each test works and what counts as blocked, and asks the AI for code-level fixes ordered by impact.
+- **Reports** tab — the last 20 tests, so you can compare before and after a change.
+
+## The Ads page
+
+A page full of live ads: three banner sizes, full-screen and rewarded ads (only after a confirmation), and a web page of ad slots. **Red** = got through, **green** = blocked. Ads in the web page can't open links or pop-ups.
 
 ## Test a computer too
 
-**https://polemarxos.github.io/adbait/** runs the same ad, tracker and ad-script tests in any browser (plus hidden ad boxes and encrypted DNS), with a score, a report and a report for AI. The page reads `targets.json` from this repository, so it always uses the app's current lists. The page source is `web/index.template.html`.
+**https://polemarxos.github.io/adbait/** runs the same ad, tracker and ad-script tests in any browser, plus *hidden ad boxes* (element hiding of extensions like uBlock Origin) and *encrypted DNS*. It gives a score, a report and a report for AI, and sends the results nowhere.
 
-## Screens
+The page reads [`targets.json`](targets.json) from this repository every time it opens, so it always uses the app's current lists. A unit test rewrites `targets.json` whenever the app's lists change. The page source is [`web/index.template.html`](web/index.template.html).
 
-- **Test** – start the test, score, results per group.
-- **Ads** – a page full of live ads: three banner sizes, full-screen and rewarded ads (only after a confirmation), and a web page of ad slots. Red = got through, green = blocked.
-- **Reports** – the last 20 tests.
-- **Settings** – theme, language (Greek / English), updates, error log.
+## Privacy
+
+- No account, no analytics, nothing sent anywhere: reports stay on the phone until you share them.
+- The ad SDK only loads Google's public test ad units and never gets the advertising ID (the permission is removed).
 
 ## Build
 
-Android 10+ (minSdk 29), Kotlin + Jetpack Compose, OkHttp, Google Mobile Ads SDK (test ads only, no advertising ID).
+Kotlin + Jetpack Compose, OkHttp, Google Mobile Ads SDK. minSdk 29 (Android 10), targetSdk 36.
 
 ```
 ./gradlew testDebugUnitTest lintDebug assembleRelease
+./gradlew testDebugUnitTest -Pscreenshots   # every screen in Greek/English, light/dark, 130 % text → app/build/layout
 ```
 
-Every push to `main` builds and tests; a new version in `app/build.gradle.kts` is released automatically.
+Every push to `main` builds and tests; when `app/build.gradle.kts` has a new version, the same run publishes the GitHub release with `AdBait.apk`. Changes are listed in [CHANGES.md](CHANGES.md).
 
 More apps: https://polemarxos.github.io
