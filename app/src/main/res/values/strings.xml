@@ -1,0 +1,137 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Doloma</string>
+
+    <string name="tab_test">Test</string>
+    <string name="tab_ads">Ads</string>
+    <string name="tab_reports">Reports</string>
+    <string name="tab_settings">Settings</string>
+
+    <string name="warn_title">Don\'t trust these ads</string>
+    <string name="warn_text">This app loads real ads and trackers on purpose, to see whether your ad blocker stops them.\n\nAnything an ad shows here may be fake or dangerous. Don\'t tap it, don\'t install anything, don\'t pay and don\'t type any personal details, passwords or codes.\n\nDoloma itself never asks for any of that.</string>
+    <string name="warn_short">The ads here are bait for your ad blocker. Don\'t tap them, and don\'t install, pay or type anything they ask for.</string>
+    <string name="warn_check">I understand</string>
+    <string name="warn_ok">Continue</string>
+
+    <string name="start_test">Start test</string>
+    <string name="test_again">Test again</string>
+    <string name="running">Testing… %1$d of %2$d</string>
+    <string name="test_intro">Checks %1$d ways that ads and trackers reach your phone: ad networks, trackers, in-app ads, ads in web pages, and the tricks apps use to get past VPN ad blockers. It takes about half a minute.</string>
+    <string name="vpn_on">VPN: on</string>
+    <string name="vpn_off">VPN: off. Turn on your ad blocker before you test.</string>
+    <string name="private_dns">Private DNS: %1$s</string>
+    <string name="https_filter_seen">HTTPS filtering: on (certificate “%1$s”)</string>
+    <string name="offline">No internet: the test needs a working connection. Check your network and try again.</string>
+    <string name="open_aspida">Open Aspida</string>
+
+    <string name="score">Score</string>
+    <string name="grade_excellent">Excellent</string>
+    <string name="grade_good">Good</string>
+    <string name="grade_fair">Fair</string>
+    <string name="grade_poor">Poor</string>
+    <string name="blocked_count">%1$d of %2$d blocked</string>
+    <string name="all_skipped">Not tested here</string>
+
+    <string name="cat_ad_networks">Ad networks</string>
+    <string name="cat_trackers">Trackers</string>
+    <string name="cat_app_ads">In-app ads</string>
+    <string name="cat_web_ads">Ads in web pages</string>
+    <string name="cat_bypass">Tricks to get past the blocker</string>
+    <string name="cat_https_only">Ads on ordinary servers</string>
+    <string name="cat_ad_networks_desc">Servers of the big ad companies, reached the normal way.</string>
+    <string name="cat_trackers_desc">Analytics and tracking servers that follow what you do.</string>
+    <string name="cat_app_ads_desc">Real test ads from Google\'s in-app ad kit, the one most apps use.</string>
+    <string name="cat_web_ads_desc">Ad files loaded inside a web page (WebView), like in browsers and in-app pages.</string>
+    <string name="cat_bypass_desc">Ways an app can reach an ad server around a VPN ad blocker: its own DNS, other ports, IPv6, QUIC, or going around the VPN.</string>
+    <string name="cat_https_only_desc">Ad scripts on ordinary, useful servers. Only HTTPS filtering can block these; DNS blocking can\'t.</string>
+
+    <string name="outcome_blocked">Blocked</string>
+    <string name="outcome_through">Got through</string>
+    <string name="outcome_skipped">Skipped</string>
+
+    <string name="show_report">Text report</string>
+    <string name="copy">Copy</string>
+    <string name="share">Share</string>
+    <string name="copied">Copied</string>
+    <string name="close">Close</string>
+    <string name="cancel">Cancel</string>
+    <string name="delete">Delete</string>
+
+    <string name="report_title">Doloma — ad blocker test report</string>
+    <string name="report_date">Date</string>
+    <string name="report_app">App</string>
+    <string name="report_phone">Phone</string>
+    <string name="report_vpn">VPN</string>
+    <string name="report_on">on</string>
+    <string name="report_off">off</string>
+    <string name="report_pdns">Private DNS</string>
+    <string name="report_https">HTTPS filtering</string>
+    <string name="report_https_none">not seen</string>
+    <string name="report_aspida">Aspida</string>
+    <string name="report_score">SCORE: %1$d/100 (%2$s)</string>
+    <string name="report_fix_title">What to improve</string>
+    <string name="report_all_good">Everything was blocked. Nothing to improve.</string>
+    <string name="report_no_vpn">No VPN was on during this test, so only Private DNS (if any) could block ads.</string>
+    <string name="report_legend">✔ blocked   ✘ got through   – skipped</string>
+
+    <string name="fix_add_lists">Ad or tracker servers got through. Add blocklists that cover them (for example an ad list plus a privacy/tracker list), or block these names yourself.</string>
+    <string name="fix_block_doh">Apps can look up ad servers with their own encrypted DNS (DNS over HTTPS), so blocking by DNS name alone is not enough. Block the known DoH servers by name and by IP address.</string>
+    <string name="fix_block_plain_dns">Apps can ask public DNS servers on port 53 directly. Answer every port-53 request yourself (redirect it to the blocker\'s DNS) instead of letting it out.</string>
+    <string name="fix_block_dot">DNS over TLS (port 853) gets out. Block TCP port 853.</string>
+    <string name="fix_route_ipv6">IPv6 traffic gets out around the blocker. Send IPv6 through the VPN too (route ::/0), or block it.</string>
+    <string name="fix_block_quic">QUIC (UDP port 443) reaches ad servers. Block UDP 443, so apps fall back to normal HTTPS, which the blocker can see.</string>
+    <string name="fix_no_bypass">An app could send traffic around the VPN. The VPN app must not allow bypassing, and in Android\'s VPN settings turn on “Always-on VPN” and “Block connections without VPN”.</string>
+    <string name="fix_cleartext">An ad got through over plain HTTP (port 80). The blocker should check port 80 as well.</string>
+    <string name="fix_https_filtering">Ad scripts on ordinary servers got through. Only an ad blocker with HTTPS filtering (blocking by full address, not just name) can stop these.</string>
+    <string name="fix_app_sdk">In-app ads from Google\'s ad kit loaded. Block its ad servers (googleads.g.doubleclick.net, pagead2.googlesyndication.com and similar).</string>
+    <string name="fix_webview">Ads loaded inside web pages. The WebView uses its own network stack (and QUIC): make sure the blocker also covers it.</string>
+
+    <string name="ads_intro">Real ads load below. Green or empty means your blocker stopped them; red means they got through.</string>
+    <string name="banner_ad">Banner ad %1$s</string>
+    <string name="ad_loading">Loading…</string>
+    <string name="ad_loaded">This ad got through your blocker</string>
+    <string name="ad_blocked">Blocked ✓ (%1$s)</string>
+    <string name="show_interstitial">Full-screen ad</string>
+    <string name="show_rewarded">Rewarded video ad</string>
+    <string name="fullscreen_title">Open a full-screen ad?</string>
+    <string name="fullscreen_text">It covers the whole screen. Close it with ✕ or Back, and don\'t tap anything inside it.</string>
+    <string name="open">Open</string>
+    <string name="fullscreen_blocked">The ad didn\'t load: your blocker stopped it (%1$s).</string>
+    <string name="web_ads_title">Ads in a web page</string>
+    <string name="web_through">This ad got through your blocker.</string>
+    <string name="web_blocked">Stopped by your blocker</string>
+    <string name="sponsored">SPONSORED</string>
+    <string name="dont_trust">Don\'t trust it</string>
+    <string name="reload">Reload ads</string>
+
+    <string name="reports_empty">No tests yet. Start one from the Test tab.</string>
+    <string name="delete_all">Delete all</string>
+    <string name="delete_all_q">Delete all reports?</string>
+
+    <string name="theme">Theme</string>
+    <string name="theme_system">Like the phone</string>
+    <string name="theme_light">Light</string>
+    <string name="theme_dark">Dark</string>
+    <string name="language">Language</string>
+    <string name="lang_system">Phone language</string>
+    <string name="updates">Updates</string>
+    <string name="auto_update">Check for updates automatically</string>
+    <string name="check_updates">Check for updates</string>
+    <string name="update_available">Version %1$s is available</string>
+    <string name="up_to_date">You have the latest version.</string>
+    <string name="update_text">A new version is ready to install.</string>
+    <string name="downloading">Downloading…</string>
+    <string name="update_failed">The update failed: %1$s</string>
+    <string name="update">Update</string>
+    <string name="later">Later</string>
+    <string name="allow_install">Allow Doloma to install updates, then tap Update again.</string>
+    <string name="about">About</string>
+    <string name="version">Version %1$s</string>
+    <string name="about_text">Doloma checks how well your ad blocker works: it puts real ads and trackers in front of it, together with the tricks apps use to get past VPN ad blockers, and gives a score and a report. It only shows Google\'s test ads and never collects anything about you.</string>
+    <string name="website">More apps: polemarxos.github.io</string>
+    <string name="source_code">Source code on GitHub</string>
+    <string name="error_log">Error log</string>
+    <string name="log_empty">The log is empty.</string>
+    <string name="clear">Clear</string>
+    <string name="show_warning">Show the warning again</string>
+</resources>

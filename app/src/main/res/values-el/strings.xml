@@ -1,0 +1,137 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Δόλωμα</string>
+
+    <string name="tab_test">Έλεγχος</string>
+    <string name="tab_ads">Διαφημίσεις</string>
+    <string name="tab_reports">Αναφορές</string>
+    <string name="tab_settings">Ρυθμίσεις</string>
+
+    <string name="warn_title">Μην εμπιστεύεστε αυτές τις διαφημίσεις</string>
+    <string name="warn_text">Η εφαρμογή φορτώνει επίτηδες πραγματικές διαφημίσεις και trackers, για να δει αν τα σταματά το ad blocker σας.\n\nΌ,τι δείχνει μια διαφήμιση εδώ μπορεί να είναι ψεύτικο ή επικίνδυνο. Μην το πατάτε, μην εγκαθιστάτε τίποτα, μην πληρώνετε και μη γράφετε προσωπικά στοιχεία, κωδικούς ή PIN.\n\nΤο ίδιο το Δόλωμα δεν ζητά ποτέ τίποτα από αυτά.</string>
+    <string name="warn_short">Οι διαφημίσεις εδώ είναι δόλωμα για το ad blocker σας. Μην τις πατάτε και μην εγκαθιστάτε, πληρώνετε ή γράφετε τίποτα από όσα ζητούν.</string>
+    <string name="warn_check">Κατάλαβα</string>
+    <string name="warn_ok">Συνέχεια</string>
+
+    <string name="start_test">Έναρξη ελέγχου</string>
+    <string name="test_again">Νέος έλεγχος</string>
+    <string name="running">Έλεγχος… %1$d από %2$d</string>
+    <string name="test_intro">Ελέγχει %1$d τρόπους με τους οποίους φτάνουν διαφημίσεις και trackers στο κινητό: δίκτυα διαφημίσεων, trackers, διαφημίσεις μέσα σε εφαρμογές, διαφημίσεις σε ιστοσελίδες και τα κόλπα που χρησιμοποιούν οι εφαρμογές για να περάσουν από τα VPN ad blockers. Διαρκεί περίπου μισό λεπτό.</string>
+    <string name="vpn_on">VPN: ενεργό</string>
+    <string name="vpn_off">VPN: ανενεργό. Ανοίξτε το ad blocker σας πριν τον έλεγχο.</string>
+    <string name="private_dns">Ιδιωτικό DNS: %1$s</string>
+    <string name="https_filter_seen">Φιλτράρισμα HTTPS: ενεργό (πιστοποιητικό «%1$s»)</string>
+    <string name="offline">Δεν υπάρχει internet: ο έλεγχος χρειάζεται σύνδεση. Ελέγξτε το δίκτυο και ξαναδοκιμάστε.</string>
+    <string name="open_aspida">Άνοιγμα Aspida</string>
+
+    <string name="score">Βαθμός</string>
+    <string name="grade_excellent">Άριστα</string>
+    <string name="grade_good">Καλά</string>
+    <string name="grade_fair">Μέτρια</string>
+    <string name="grade_poor">Αδύναμα</string>
+    <string name="blocked_count">%1$d από %2$d μπλοκαρίστηκαν</string>
+    <string name="all_skipped">Δεν ελέγχθηκε εδώ</string>
+
+    <string name="cat_ad_networks">Δίκτυα διαφημίσεων</string>
+    <string name="cat_trackers">Trackers</string>
+    <string name="cat_app_ads">Διαφημίσεις σε εφαρμογές</string>
+    <string name="cat_web_ads">Διαφημίσεις σε ιστοσελίδες</string>
+    <string name="cat_bypass">Κόλπα παράκαμψης</string>
+    <string name="cat_https_only">Διαφημίσεις σε κοινούς servers</string>
+    <string name="cat_ad_networks_desc">Servers των μεγάλων εταιρειών διαφήμισης, με τον κανονικό τρόπο.</string>
+    <string name="cat_trackers_desc">Servers στατιστικών και παρακολούθησης που καταγράφουν τι κάνετε.</string>
+    <string name="cat_app_ads_desc">Πραγματικές δοκιμαστικές διαφημίσεις από το εργαλείο διαφημίσεων της Google που χρησιμοποιούν οι περισσότερες εφαρμογές.</string>
+    <string name="cat_web_ads_desc">Αρχεία διαφημίσεων μέσα σε ιστοσελίδα (WebView), όπως στους browsers και στις σελίδες μέσα σε εφαρμογές.</string>
+    <string name="cat_bypass_desc">Τρόποι με τους οποίους μια εφαρμογή φτάνει σε server διαφημίσεων γύρω από ένα VPN ad blocker: δικό της DNS, άλλες θύρες, IPv6, QUIC ή έξω από το VPN.</string>
+    <string name="cat_https_only_desc">Scripts διαφημίσεων σε κοινούς, χρήσιμους servers. Μόνο το φιλτράρισμα HTTPS τα μπλοκάρει· το μπλοκάρισμα μέσω DNS όχι.</string>
+
+    <string name="outcome_blocked">Μπλοκαρίστηκε</string>
+    <string name="outcome_through">Πέρασε</string>
+    <string name="outcome_skipped">Παραλείφθηκε</string>
+
+    <string name="show_report">Αναφορά κειμένου</string>
+    <string name="copy">Αντιγραφή</string>
+    <string name="share">Κοινοποίηση</string>
+    <string name="copied">Αντιγράφηκε</string>
+    <string name="close">Κλείσιμο</string>
+    <string name="cancel">Άκυρο</string>
+    <string name="delete">Διαγραφή</string>
+
+    <string name="report_title">Δόλωμα — αναφορά ελέγχου ad blocker</string>
+    <string name="report_date">Ημερομηνία</string>
+    <string name="report_app">Εφαρμογή</string>
+    <string name="report_phone">Κινητό</string>
+    <string name="report_vpn">VPN</string>
+    <string name="report_on">ενεργό</string>
+    <string name="report_off">ανενεργό</string>
+    <string name="report_pdns">Ιδιωτικό DNS</string>
+    <string name="report_https">Φιλτράρισμα HTTPS</string>
+    <string name="report_https_none">δεν εντοπίστηκε</string>
+    <string name="report_aspida">Aspida</string>
+    <string name="report_score">ΒΑΘΜΟΣ: %1$d/100 (%2$s)</string>
+    <string name="report_fix_title">Τι να βελτιωθεί</string>
+    <string name="report_all_good">Όλα μπλοκαρίστηκαν. Δεν υπάρχει κάτι να βελτιωθεί.</string>
+    <string name="report_no_vpn">Κανένα VPN δεν ήταν ενεργό στον έλεγχο, οπότε μόνο το Ιδιωτικό DNS (αν υπάρχει) μπορούσε να μπλοκάρει διαφημίσεις.</string>
+    <string name="report_legend">✔ μπλοκαρίστηκε   ✘ πέρασε   – παραλείφθηκε</string>
+
+    <string name="fix_add_lists">Πέρασαν servers διαφημίσεων ή trackers. Προσθέστε λίστες που τους καλύπτουν (π.χ. μια λίστα διαφημίσεων και μια λίστα ιδιωτικότητας/trackers) ή μπλοκάρετε αυτά τα ονόματα μόνοι σας.</string>
+    <string name="fix_block_doh">Οι εφαρμογές μπορούν να βρουν servers διαφημίσεων με δικό τους κρυπτογραφημένο DNS (DNS over HTTPS), οπότε δεν αρκεί το μπλοκάρισμα ονομάτων. Μπλοκάρετε τους γνωστούς servers DoH με όνομα και με διεύθυνση IP.</string>
+    <string name="fix_block_plain_dns">Οι εφαρμογές μπορούν να ρωτήσουν απευθείας δημόσιους DNS servers στη θύρα 53. Απαντάτε εσείς σε κάθε αίτημα της θύρας 53 (ανακατεύθυνση στο DNS του blocker) αντί να το αφήνετε να βγει.</string>
+    <string name="fix_block_dot">Το DNS over TLS (θύρα 853) βγαίνει έξω. Μπλοκάρετε τη θύρα TCP 853.</string>
+    <string name="fix_route_ipv6">Η κίνηση IPv6 βγαίνει γύρω από το blocker. Περάστε και το IPv6 από το VPN (route ::/0) ή μπλοκάρετέ το.</string>
+    <string name="fix_block_quic">Το QUIC (θύρα UDP 443) φτάνει σε servers διαφημίσεων. Μπλοκάρετε το UDP 443, ώστε οι εφαρμογές να γυρίσουν στο κανονικό HTTPS που βλέπει το blocker.</string>
+    <string name="fix_no_bypass">Μια εφαρμογή μπορεί να στείλει κίνηση γύρω από το VPN. Η εφαρμογή VPN δεν πρέπει να επιτρέπει παράκαμψη, και στις ρυθμίσεις VPN του Android ανοίξτε το «Μόνιμα ενεργό VPN» και το «Αποκλεισμός συνδέσεων χωρίς VPN».</string>
+    <string name="fix_cleartext">Μια διαφήμιση πέρασε με απλό HTTP (θύρα 80). Το blocker πρέπει να ελέγχει και τη θύρα 80.</string>
+    <string name="fix_https_filtering">Πέρασαν scripts διαφημίσεων από κοινούς servers. Μόνο ένα ad blocker με φιλτράρισμα HTTPS (μπλοκάρισμα με την πλήρη διεύθυνση, όχι μόνο το όνομα) μπορεί να τα σταματήσει.</string>
+    <string name="fix_app_sdk">Φόρτωσαν διαφημίσεις από το εργαλείο διαφημίσεων της Google. Μπλοκάρετε τους servers του (googleads.g.doubleclick.net, pagead2.googlesyndication.com και παρόμοιους).</string>
+    <string name="fix_webview">Φόρτωσαν διαφημίσεις μέσα σε ιστοσελίδες. Το WebView έχει δικό του τρόπο σύνδεσης (και QUIC): βεβαιωθείτε ότι το καλύπτει και το blocker.</string>
+
+    <string name="ads_intro">Παρακάτω φορτώνουν πραγματικές διαφημίσεις. Πράσινο ή κενό σημαίνει ότι τις σταμάτησε το blocker· κόκκινο σημαίνει ότι πέρασαν.</string>
+    <string name="banner_ad">Διαφήμιση banner %1$s</string>
+    <string name="ad_loading">Φόρτωση…</string>
+    <string name="ad_loaded">Αυτή η διαφήμιση πέρασε από το blocker</string>
+    <string name="ad_blocked">Μπλοκαρίστηκε ✓ (%1$s)</string>
+    <string name="show_interstitial">Διαφήμιση πλήρους οθόνης</string>
+    <string name="show_rewarded">Διαφήμιση βίντεο με ανταμοιβή</string>
+    <string name="fullscreen_title">Άνοιγμα διαφήμισης πλήρους οθόνης;</string>
+    <string name="fullscreen_text">Καλύπτει όλη την οθόνη. Κλείστε τη με το ✕ ή το Πίσω και μην πατάτε τίποτα μέσα της.</string>
+    <string name="open">Άνοιγμα</string>
+    <string name="fullscreen_blocked">Η διαφήμιση δεν φόρτωσε: τη σταμάτησε το blocker (%1$s).</string>
+    <string name="web_ads_title">Διαφημίσεις σε ιστοσελίδα</string>
+    <string name="web_through">Αυτή η διαφήμιση πέρασε από το blocker.</string>
+    <string name="web_blocked">Τη σταμάτησε το blocker</string>
+    <string name="sponsored">ΧΟΡΗΓΟΥΜΕΝΟ</string>
+    <string name="dont_trust">Μην το εμπιστεύεστε</string>
+    <string name="reload">Επαναφόρτωση</string>
+
+    <string name="reports_empty">Δεν έχει γίνει έλεγχος ακόμα. Ξεκινήστε από την καρτέλα Έλεγχος.</string>
+    <string name="delete_all">Διαγραφή όλων</string>
+    <string name="delete_all_q">Διαγραφή όλων των αναφορών;</string>
+
+    <string name="theme">Θέμα</string>
+    <string name="theme_system">Όπως το κινητό</string>
+    <string name="theme_light">Φωτεινό</string>
+    <string name="theme_dark">Σκούρο</string>
+    <string name="language">Γλώσσα</string>
+    <string name="lang_system">Γλώσσα κινητού</string>
+    <string name="updates">Ενημερώσεις</string>
+    <string name="auto_update">Αυτόματος έλεγχος για ενημερώσεις</string>
+    <string name="check_updates">Έλεγχος για ενημερώσεις</string>
+    <string name="update_available">Υπάρχει η έκδοση %1$s</string>
+    <string name="up_to_date">Έχετε την τελευταία έκδοση.</string>
+    <string name="update_text">Μια νέα έκδοση είναι έτοιμη για εγκατάσταση.</string>
+    <string name="downloading">Λήψη…</string>
+    <string name="update_failed">Η ενημέρωση απέτυχε: %1$s</string>
+    <string name="update">Ενημέρωση</string>
+    <string name="later">Αργότερα</string>
+    <string name="allow_install">Επιτρέψτε στο Δόλωμα να εγκαθιστά ενημερώσεις και πατήστε ξανά Ενημέρωση.</string>
+    <string name="about">Σχετικά</string>
+    <string name="version">Έκδοση %1$s</string>
+    <string name="about_text">Το Δόλωμα ελέγχει πόσο καλά δουλεύει το ad blocker σας: του βάζει μπροστά πραγματικές διαφημίσεις και trackers, μαζί με τα κόλπα που χρησιμοποιούν οι εφαρμογές για να περάσουν από τα VPN ad blockers, και δίνει βαθμό και αναφορά. Δείχνει μόνο δοκιμαστικές διαφημίσεις της Google και δεν συλλέγει τίποτα για εσάς.</string>
+    <string name="website">Περισσότερες εφαρμογές: polemarxos.github.io</string>
+    <string name="source_code">Κώδικας στο GitHub</string>
+    <string name="error_log">Αρχείο σφαλμάτων</string>
+    <string name="log_empty">Το αρχείο είναι κενό.</string>
+    <string name="clear">Καθαρισμός</string>
+    <string name="show_warning">Εμφάνιση της προειδοποίησης ξανά</string>
+</resources>
