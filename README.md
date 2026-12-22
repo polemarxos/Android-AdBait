@@ -22,10 +22,10 @@ Works with any blocker: VPN ad blockers (Aspida, AdGuard, Blokada, NetGuard, Ret
 
 | Group | Share of score | What |
 |---|---|---|
-| Ad networks | 25 % | 30 ad servers (Google, Amazon, Criteo, Taboola, Outbrain, AppLovin, Unity, ironSource…) |
+| Ad networks | 25 % | 29 ad servers (Google, Amazon, Criteo, Taboola, Outbrain, AppLovin, Unity, ironSource…) |
 | Trackers | 15 % | 20 analytics and tracking servers (Google Analytics, Firebase, Meta Pixel, AppsFlyer, Adjust…) |
 | In-app ads | 15 % | Full-screen and rewarded test ads from the Google Mobile Ads SDK, the ad kit most apps use |
-| Ads in web pages | 15 % | 12 ad files loaded in a WebView (Chromium's own network stack, which may also use QUIC) |
+| Ads in web pages | 15 % | 12 ads in a WebView (Chromium's own network stack, which may also use QUIC); ad scripts really run, each in a closed frame |
 | Tricks to get past the blocker | 25 % | see below |
 | Ads on ordinary servers | 5 % | Ad and anti-adblock scripts on a public CDN: only HTTPS/URL filtering can block these, not DNS |
 
@@ -45,7 +45,8 @@ A test counts as **blocked** when the name lookup answers 0.0.0.0 / 127.x / a lo
 
 - **The blocker may answer for the server.** Blockers with HTTPS filtering (AdGuard, Aspida and others) can send a harmless stand-in file, an empty answer or a refusal instead of the ad. AdBait reads every answer: one that is byte-for-byte a stand-in file of uBlock Origin or AdGuard ([`app/src/main/assets/standins.txt`](app/src/main/assets/standins.txt), 99 files, refreshed with `tools/update_standins.py`) counts as blocked; when the answer came through the blocker's own certificate, a refused, empty or tiny ad script counts as blocked too (every real script in the list is over 4 KB).
 - **Ad scripts in web pages** run for real, each alone in a closed frame, and count as got through only when they leave a fingerprint that only the real script makes. Every fingerprint is checked against all stand-in files of uBlock Origin and AdGuard: none of them makes it true.
-- **DoubleClick** is tested with its 16×16 icon: blockers answer every other DoubleClick request with an empty file, and the stand-in pictures are 1×1, 2×2, 3×2 or 32×32.
+- **DoubleClick** is tested with its 16×16 icon: blockers answer every other DoubleClick request with an empty file, and the stand-in pictures are 1×1, 2×2, 3×2 or 32×32. `ad_status.js` is not tested: a stand-in does exactly what the real file does.
+- **Xandr** is tested with its ad script `ast.js` (AdGuard answers every adnxs.com request with an empty file), **PropellerAds** with `robots.txt` (uBlock filters answer exactly `propellerads.com/` with an empty file; the lists block the rest of the domain without any stand-in).
 - Names that no longer exist anywhere (checked with DNS over HTTPS) are **skipped**, not counted against the blocker.
 - Before the test, two normal sites must load. With no internet, the test stops instead of giving a false score.
 - AdBait trusts user-installed certificates, so a blocker with HTTPS filtering gets a fair test, and the report says when HTTPS filtering was seen.
