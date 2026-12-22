@@ -1,0 +1,6 @@
+# Cloudflare Pages headers for the AdBait box frame.
+# Only the AdBait browser test may show this page in a frame.
+/*
+  Content-Security-Policy: frame-ancestors https://polemarxos.github.io
+  X-Robots-Tag: noindex
+  Referrer-Policy: no-referrer
