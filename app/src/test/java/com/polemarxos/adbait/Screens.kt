@@ -32,6 +32,9 @@ import com.polemarxos.adbait.ui.Actions
 import com.polemarxos.adbait.ui.App
 import com.polemarxos.adbait.ui.AdBaitTheme
 import com.polemarxos.adbait.ui.ReportDialog
+import com.polemarxos.adbait.ui.CompareDialog
+import com.polemarxos.adbait.ui.BlockerDialog
+import com.polemarxos.adbait.core.Compare
 import com.polemarxos.adbait.ui.Tab
 import com.polemarxos.adbait.ui.TestState
 import com.polemarxos.adbait.ui.WarningDialog
@@ -70,7 +73,7 @@ object Demo {
 
     val run = Run(
         now,
-        Environment("Xiaomi 17 Ultra", "Android 16 (API 36)", BuildConfig.VERSION_NAME, vpn = true, privateDns = null, httpsFilter = null, aspida = "1.6.3"),
+        Environment("Xiaomi 17 Ultra", "Android 16 (API 36)", BuildConfig.VERSION_NAME, vpn = true, privateDns = null, httpsFilter = null, aspida = "1.6.3", blocker = "AdGuard VPN"),
         Targets.adNetworks.map { res(it.id, Category.AD_NETWORKS, it.name, it.host, Fix.ADD_LISTS) } +
             Targets.trackers.map { res(it.id, Category.TRACKERS, it.name, it.host, Fix.ADD_LISTS) } +
             listOf(
@@ -91,7 +94,7 @@ object Demo {
             ) +
             Targets.httpsOnly.map { res(it.id, Category.HTTPS_ONLY, it.name, it.host, Fix.HTTPS_FILTERING) },
     )
-    val older = run.copy(time = now - 26 * 3600_000L, results = run.results.map {
+    val older = run.copy(time = now - 26 * 3600_000L, env = run.env.copy(blocker = "Aspida"), results = run.results.map {
         if (it.category == Category.TRACKERS && it.id.hashCode() % 3 == 0) it.copy(outcome = Outcome.GOT_THROUGH) else it
     })
 }
@@ -170,6 +173,19 @@ class Screens {
             ShadowDialog.getLatestDialog()?.dismiss()
             shot.show(lang, dark, scale) { ReportDialog(Demo.run, NoActions, startAi = true) {} }
             shot.saveDialog("$tag-ai")
+            ShadowDialog.getLatestDialog()?.dismiss()
+            // An older report opened from the Reports tab.
+            TestState.view(Demo.older)
+            shot.show(lang, dark, scale) { App(NoActions, lang, true, Tab.TEST, vpnOverride = true) }
+            shot.save("$tag-view-test")
+            shot.show(lang, dark, scale) { App(NoActions, lang, true, Tab.ADS, vpnOverride = true) }
+            shot.save("$tag-view-ads")
+            TestState.view(Demo.run); TestState.back()
+            shot.show(lang, dark, scale) { CompareDialog(Compare(Demo.run, Demo.older), NoActions) {} }
+            shot.saveDialog("$tag-compare")
+            ShadowDialog.getLatestDialog()?.dismiss()
+            shot.show(lang, dark, scale) { BlockerDialog("AdGuard VPN", allowAuto = true, onSave = {}) {} }
+            shot.saveDialog("$tag-blocker")
             ShadowDialog.getLatestDialog()?.dismiss()
             shot.show(lang, dark, scale) { WarningDialog() }
             shot.saveDialog("$tag-warning")

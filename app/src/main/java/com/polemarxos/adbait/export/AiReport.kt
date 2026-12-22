@@ -117,6 +117,7 @@ object AiReport {
         sb.appendLine("## Test environment")
         sb.appendLine("- Date: ${time.format(Date(run.time))}")
         sb.appendLine("- Phone: ${env.phone}, ${env.android}")
+        sb.appendLine("- Blocker tested: ${env.blocker ?: "not given"}")
         sb.appendLine("- VPN active during the test: ${if (env.vpn) "yes" else "no"}")
         sb.appendLine("- Android Private DNS: ${env.privateDns ?: "off"}")
         sb.appendLine("- HTTPS filtering seen: ${env.httpsFilter?.let { "yes, control site signed by user-installed CA \"$it\"" } ?: "no (control sites had public certificates)"}")
@@ -133,6 +134,9 @@ object AiReport {
             sb.appendLine("- ${groupName(c)}: ${Score.category(run.results, c)?.let { "$it/100" } ?: "not tested"} " +
                 "(${counted.count { it.outcome == Outcome.BLOCKED }} of ${counted.size} blocked, ${list.size - counted.size} skipped)")
         }
+        val lost = Score.lost(run.results)
+        if (lost.isNotEmpty()) sb.appendLine("Points of the total score lost per group (biggest first): " +
+            lost.joinToString(", ") { (c, p) -> "${groupName(c)} −$p" } + ".")
         sb.appendLine()
         sb.appendLine("## Got through (${through.size}) — these need fixing")
         if (through.isEmpty()) sb.appendLine("Nothing got through.")

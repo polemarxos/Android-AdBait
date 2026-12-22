@@ -37,6 +37,13 @@ object History {
         save()
     }
 
+    /** Replaces the run with the same time (e.g. after the user changed its blocker). */
+    @Synchronized
+    fun update(run: Run) {
+        state.value = state.value.map { if (it.time == run.time) run else it }
+        save()
+    }
+
     @Synchronized
     fun clear() {
         state.value = emptyList()

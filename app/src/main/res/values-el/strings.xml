@@ -71,7 +71,7 @@
     <string name="report_pdns">Ιδιωτικό DNS</string>
     <string name="report_https">Φιλτράρισμα HTTPS</string>
     <string name="report_https_none">δεν εντοπίστηκε</string>
-    <string name="report_aspida">Aspida</string>
+    <string name="report_aspida">Aspida εγκατεστημένο</string>
     <string name="report_score">ΒΑΘΜΟΣ: %1$d/100 (%2$s)</string>
     <string name="report_fix_title">Τι να βελτιωθεί</string>
     <string name="report_all_good">Όλα μπλοκαρίστηκαν. Δεν υπάρχει κάτι να βελτιωθεί.</string>
@@ -139,4 +139,35 @@
     <string name="log_empty">Το αρχείο είναι κενό.</string>
     <string name="clear">Καθαρισμός</string>
     <string name="show_warning">Εμφάνιση της προειδοποίησης ξανά</string>
+
+    <string name="blocker_title">Ποιο blocker δοκιμάζεις;</string>
+    <string name="blocker_note">Το Android δεν λέει στις άλλες εφαρμογές ποια εφαρμογή έχει το VPN, γι’ αυτό διάλεξέ το εδώ. Πρώτα φαίνονται όσα είναι εγκατεστημένα.</string>
+    <string name="blocker_auto">Δεν ορίστηκε (από το πιστοποιητικό HTTPS, αν φανεί)</string>
+    <string name="blocker_none">Κανένα</string>
+    <string name="blocker_other">Άλλο</string>
+    <string name="blocker_other_hint">Όνομα blocker</string>
+    <string name="blocker_line">Blocker: %1$s</string>
+    <string name="blocker_not_set">Blocker: δεν ορίστηκε</string>
+    <string name="blocker_installed">Εγκατεστημένα</string>
+    <string name="blocker_more">Άλλα γνωστά blockers</string>
+    <string name="edit_blocker">Αλλαγή blocker</string>
+    <string name="save">Αποθήκευση</string>
+    <string name="report_blocker">Blocker</string>
+    <string name="report_blocker_none">δεν ορίστηκε</string>
+    <string name="viewing_report">Αναφορά %1$s</string>
+    <string name="back_to_latest">Πίσω στον τελευταίο έλεγχο</string>
+    <string name="ads_in_report">Διαφημίσεις σε αυτή την αναφορά</string>
+    <string name="leaks_title">Πού χάθηκαν πόντοι</string>
+    <string name="leaks_row">−%1$d πόντοι · πέρασαν %2$d</string>
+    <string name="report_leaks">Πόντοι που χάθηκαν ανά ομάδα</string>
+    <string name="compare">Σύγκριση</string>
+    <string name="compare_pick">Διάλεξε δύο αναφορές για σύγκριση</string>
+    <string name="compare_title">Σύγκριση</string>
+    <string name="compare_changed">Τι άλλαξε (%1$d)</string>
+    <string name="compare_same">Όλοι οι έλεγχοι είχαν το ίδιο αποτέλεσμα και στις δύο αναφορές.</string>
+    <string name="compare_points">%1$+d πόντοι</string>
+    <string name="compare_missing">δεν υπάρχει σε αυτή την αναφορά</string>
+    <string name="compare_report_title">AdBait — σύγκριση δύο ελέγχων</string>
+    <string name="compare_before">Πριν</string>
+    <string name="compare_after">Μετά</string>
 </resources>

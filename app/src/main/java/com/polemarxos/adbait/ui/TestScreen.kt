@@ -6,7 +6,6 @@ import androidx.compose.animation.animateContentSize
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
@@ -17,12 +16,11 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.Description
+import androidx.compose.material.icons.filled.Edit
 import androidx.compose.material.icons.filled.ExpandLess
 import androidx.compose.material.icons.filled.ExpandMore
 import androidx.compose.material.icons.filled.PlayArrow
 import androidx.compose.material.icons.filled.Shield
-import androidx.compose.material.icons.filled.SmartToy
 import androidx.compose.material.icons.filled.VpnLock
 import androidx.compose.material3.Button
 import androidx.compose.material3.Icon
@@ -31,6 +29,7 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -51,6 +50,8 @@ import com.polemarxos.adbait.core.Outcome
 import com.polemarxos.adbait.core.Run
 import com.polemarxos.adbait.core.Score
 import com.polemarxos.adbait.core.TestResult
+import com.polemarxos.adbait.data.Blockers
+import com.polemarxos.adbait.data.Prefs
 import com.polemarxos.adbait.export.TextReport
 import com.polemarxos.adbait.net.Runner
 
@@ -79,11 +80,14 @@ fun rememberVpnOn(): Boolean {
 fun TestScreen(actions: Actions, vpnOn: Boolean, aspidaInstalled: Boolean, onReport: (Run, Boolean) -> Unit) {
     val context = LocalContext.current
     val run = TestState.shown
+    val settings by Prefs.settings.collectAsState()
+    var pickBlocker by remember { mutableStateOf(false) }
     Column(
         Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(16.dp),
         verticalArrangement = Arrangement.spacedBy(12.dp),
     ) {
         WarningBanner()
+        if (TestState.viewing && run != null && !TestState.running) ReportBanner(run)
 
         SectionCard(null) {
             Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(10.dp)) {
@@ -97,7 +101,19 @@ fun TestScreen(actions: Actions, vpnOn: Boolean, aspidaInstalled: Boolean, onRep
                     Text(stringResource(R.string.open_aspida))
                 }
             }
+            Row(Modifier.fillMaxWidth().clickable(enabled = !TestState.running) { pickBlocker = true },
+                verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(10.dp)) {
+                Icon(Icons.Filled.Shield, null, tint = MaterialTheme.colorScheme.primary)
+                Text(when (val b = settings.blocker) {
+                    "" -> stringResource(R.string.blocker_not_set)
+                    Blockers.NONE -> stringResource(R.string.blocker_line, stringResource(R.string.blocker_none))
+                    else -> stringResource(R.string.blocker_line, b)
+                }, Modifier.weight(1f), style = MaterialTheme.typography.bodyLarge)
+                Icon(Icons.Filled.Edit, stringResource(R.string.edit_blocker))
+            }
         }
+        if (pickBlocker) BlockerDialog(settings.blocker, allowAuto = true,
+            onSave = { v -> Prefs.update { it.copy(blocker = v) } }, onClose = { pickBlocker = false })
 
         if (TestState.running) {
             val p = TestState.progress
@@ -136,6 +152,8 @@ fun RunView(run: Run, onReport: (Run, Boolean) -> Unit) {
                 Text(stringResource(TextReport.gradeName(Score.grade(score))), style = MaterialTheme.typography.headlineSmall,
                     fontWeight = FontWeight.Bold, color = scoreColor(score))
                 Text(dateTime(run.time), style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                Text(run.env.blocker?.let { stringResource(R.string.blocker_line, it) } ?: stringResource(R.string.blocker_not_set),
+                    style = MaterialTheme.typography.bodySmall)
                 run.env.httpsFilter?.let {
                     Text(stringResource(R.string.https_filter_seen, it), style = MaterialTheme.typography.bodySmall)
                 }
@@ -144,19 +162,9 @@ fun RunView(run: Run, onReport: (Run, Boolean) -> Unit) {
                 }
             }
         }
-        Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-            OutlinedButton(onClick = { onReport(run, false) }, Modifier.weight(1f), contentPadding = PaddingValues(horizontal = 10.dp)) {
-                Icon(Icons.Filled.Description, null, Modifier.size(18.dp))
-                Spacer(Modifier.size(6.dp))
-                Text(stringResource(R.string.report_btn), maxLines = 1)
-            }
-            OutlinedButton(onClick = { onReport(run, true) }, Modifier.weight(1f), contentPadding = PaddingValues(horizontal = 10.dp)) {
-                Icon(Icons.Filled.SmartToy, null, Modifier.size(18.dp))
-                Spacer(Modifier.size(6.dp))
-                Text(stringResource(R.string.report_ai_btn), maxLines = 1)
-            }
-        }
+        ReportButtons(run, onReport)
     }
+    LeaksCard(run)
     for (c in Category.entries) {
         val list = run.results.filter { it.category == c }
         if (list.isNotEmpty()) CategoryCard(c, list, Score.category(run.results, c))

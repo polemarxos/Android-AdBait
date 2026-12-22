@@ -36,10 +36,35 @@ object TestState {
         private set
     /** The run shown on the Test tab (the newest, or the one just finished). */
     var shown by mutableStateOf<Run?>(null)
+    /** True while an older report from the Reports tab is open on the Test and Ads tabs. */
+    var viewing by mutableStateOf(false)
+        private set
+
+    fun view(run: Run) {
+        shown = run
+        viewing = true
+    }
+
+    /** Back to the newest run. */
+    fun back() {
+        shown = History.runs.value.firstOrNull()
+        viewing = false
+    }
+
+    /** Keeps the open run in step after the user edited it (or its blocker). */
+    fun changed(run: Run) {
+        if (shown?.time == run.time) shown = run
+    }
+
+    fun deleted(run: Run) {
+        if (shown?.time == run.time) back()
+    }
 
     fun start(context: Context) {
         if (running) return
         running = true
+        viewing = false
+        shown = History.runs.value.firstOrNull()
         offline = false
         progress = null
         val app = context.applicationContext

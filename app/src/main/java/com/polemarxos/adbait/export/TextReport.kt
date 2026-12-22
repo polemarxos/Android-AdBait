@@ -61,6 +61,7 @@ object TextReport {
         sb.appendLine("${s(R.string.report_date)}: ${DateFormat.getDateTimeInstance(DateFormat.MEDIUM, DateFormat.SHORT, locale).format(Date(run.time))}")
         sb.appendLine("${s(R.string.report_app)}: ${s(R.string.app_name)} ${env.appVersion}")
         sb.appendLine("${s(R.string.report_phone)}: ${env.phone}, ${env.android}")
+        sb.appendLine("${s(R.string.report_blocker)}: ${env.blocker ?: s(R.string.report_blocker_none)}")
         sb.appendLine("${s(R.string.report_vpn)}: ${s(if (env.vpn) R.string.report_on else R.string.report_off)}")
         sb.appendLine("${s(R.string.report_pdns)}: ${env.privateDns ?: s(R.string.report_off)}")
         sb.appendLine("${s(R.string.report_https)}: ${env.httpsFilter ?: s(R.string.report_https_none)}")
@@ -68,6 +69,11 @@ object TextReport {
         sb.appendLine()
         val score = run.score
         sb.appendLine(context.getString(R.string.report_score, score, s(gradeName(Score.grade(score)))))
+        val lost = Score.lost(run.results)
+        if (lost.isNotEmpty()) {
+            sb.appendLine("${s(R.string.report_leaks)}:")
+            for ((c, p) in lost) sb.appendLine("  −$p ${s(categoryName(c))}")
+        }
         sb.appendLine()
         sb.appendLine(s(R.string.report_legend))
 

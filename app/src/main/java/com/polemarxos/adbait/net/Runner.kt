@@ -12,7 +12,9 @@ import com.polemarxos.adbait.core.Run
 import com.polemarxos.adbait.core.Target
 import com.polemarxos.adbait.core.TestResult
 import com.polemarxos.adbait.core.Targets
+import com.polemarxos.adbait.data.Blockers
 import com.polemarxos.adbait.data.DebugLog
+import com.polemarxos.adbait.data.Prefs
 import kotlinx.coroutines.async
 import kotlinx.coroutines.awaitAll
 import kotlinx.coroutines.coroutineScope
@@ -106,6 +108,7 @@ object Runner {
             lp == null || !lp.isPrivateDnsActive -> null
             else -> lp.privateDnsServerName ?: "automatic"
         }
+        val filter = httpsFilter(rootIssuer)
         val aspida = runCatching { context.packageManager.getPackageInfo("com.polemarxos.aspida", 0).versionName }.getOrNull()
         return Environment(
             phone = "${Build.MANUFACTURER.replaceFirstChar { it.uppercase() }} ${Build.MODEL}",
@@ -113,8 +116,9 @@ object Runner {
             appVersion = BuildConfig.VERSION_NAME,
             vpn = vpn,
             privateDns = pdns,
-            httpsFilter = httpsFilter(rootIssuer),
+            httpsFilter = filter,
             aspida = aspida,
+            blocker = Blockers.resolve(Prefs.current().blocker, filter),
         )
     }
 

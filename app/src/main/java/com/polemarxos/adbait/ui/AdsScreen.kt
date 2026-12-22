@@ -47,6 +47,9 @@ import com.google.android.gms.ads.AdSize
 import com.google.android.gms.ads.AdView
 import com.google.android.gms.ads.LoadAdError
 import com.polemarxos.adbait.R
+import com.polemarxos.adbait.core.Category
+import com.polemarxos.adbait.core.Run
+import com.polemarxos.adbait.core.Score
 import com.polemarxos.adbait.core.Targets
 import com.polemarxos.adbait.net.AppAds
 import com.polemarxos.adbait.net.WebAds
@@ -58,7 +61,7 @@ private sealed interface AdState {
 }
 
 @Composable
-fun AdsScreen(actions: Actions) {
+fun AdsScreen(actions: Actions, onReport: (Run, Boolean) -> Unit) {
     var round by remember { mutableIntStateOf(0) }
     var confirm by remember { mutableStateOf<Boolean?>(null) } // true = rewarded
     var message by remember { mutableStateOf<String?>(null) }
@@ -67,6 +70,16 @@ fun AdsScreen(actions: Actions) {
         verticalArrangement = Arrangement.spacedBy(12.dp),
     ) {
         WarningBanner()
+        val run = TestState.shown
+        if (TestState.viewing && run != null) {
+            ReportBanner(run, onReport)
+            Text(stringResource(R.string.ads_in_report), style = MaterialTheme.typography.titleMedium,
+                color = MaterialTheme.colorScheme.primary)
+            for (c in listOf(Category.APP_ADS, Category.WEB_ADS)) {
+                val list = run.results.filter { it.category == c }
+                if (list.isNotEmpty()) CategoryCard(c, list, Score.category(run.results, c))
+            }
+        }
         Text(stringResource(R.string.ads_intro), style = MaterialTheme.typography.bodyMedium)
         OutlinedButton(onClick = { round++ }) {
             Icon(Icons.Filled.Refresh, null, Modifier.size(18.dp))

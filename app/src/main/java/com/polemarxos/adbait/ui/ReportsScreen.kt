@@ -1,6 +1,14 @@
 package com.polemarxos.adbait.ui
 
 import androidx.compose.foundation.clickable
+import com.polemarxos.adbait.data.Blockers
+import com.polemarxos.adbait.core.Compare
+import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.Spacer
+import androidx.compose.material.icons.automirrored.filled.CompareArrows
+import androidx.compose.material.icons.filled.Edit
+import androidx.compose.material3.Checkbox
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -43,9 +51,13 @@ import com.polemarxos.adbait.export.AiReport
 import com.polemarxos.adbait.export.TextReport
 
 @Composable
-fun ReportsScreen(onOpen: (Run) -> Unit) {
+fun ReportsScreen(actions: Actions, onOpen: (Run) -> Unit) {
     val runs by History.runs.collectAsState()
     var askClear by remember { mutableStateOf(false) }
+    var comparing by remember { mutableStateOf(false) }
+    var picked by remember { mutableStateOf(listOf<Long>()) }
+    var compare by remember { mutableStateOf<Compare?>(null) }
+    var editing by remember { mutableStateOf<Run?>(null) }
     if (runs.isEmpty()) {
         Box(Modifier.fillMaxSize().padding(24.dp), contentAlignment = Alignment.Center) {
             Text(stringResource(R.string.reports_empty), style = MaterialTheme.typography.bodyLarge)
@@ -55,24 +67,55 @@ fun ReportsScreen(onOpen: (Run) -> Unit) {
     LazyColumn(Modifier.fillMaxSize(), contentPadding = androidx.compose.foundation.layout.PaddingValues(16.dp),
         verticalArrangement = Arrangement.spacedBy(10.dp)) {
         item {
-            Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.End) {
-                TextButton(onClick = { askClear = true }) { Text(stringResource(R.string.delete_all)) }
+            if (comparing) {
+                Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
+                    Text(stringResource(R.string.compare_pick), Modifier.weight(1f), style = MaterialTheme.typography.bodyMedium)
+                    TextButton(onClick = { comparing = false; picked = emptyList() }) { Text(stringResource(R.string.cancel)) }
+                }
+            } else {
+                Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween) {
+                    TextButton(enabled = runs.size >= 2, onClick = { comparing = true; picked = emptyList() }) {
+                        Icon(Icons.AutoMirrored.Filled.CompareArrows, null, Modifier.size(18.dp))
+                        Spacer(Modifier.size(6.dp))
+                        Text(stringResource(R.string.compare))
+                    }
+                    TextButton(onClick = { askClear = true }) { Text(stringResource(R.string.delete_all)) }
+                }
             }
         }
         items(runs, key = { it.time }) { run ->
-            SectionCard(null, Modifier.clickable { onOpen(run) }) {
+            val selected = run.time in picked
+            SectionCard(null, Modifier.clickable {
+                if (!comparing) onOpen(run)
+                else {
+                    picked = if (selected) picked - run.time else picked + run.time
+                    if (picked.size == 2) {
+                        val (a, b) = runs.filter { it.time in picked }
+                        compare = Compare(a, b)
+                        comparing = false
+                        picked = emptyList()
+                    }
+                }
+            }) {
                 Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(14.dp)) {
+                    if (comparing) Checkbox(checked = selected, onCheckedChange = null)
                     ScoreRing(run.score, 56.dp, 6.dp)
                     Column(Modifier.weight(1f)) {
                         Text(stringResource(TextReport.gradeName(Score.grade(run.score))), style = MaterialTheme.typography.titleMedium,
                             color = scoreColor(run.score))
                         Text(dateTime(run.time), style = MaterialTheme.typography.bodySmall)
-                        Text("${stringResource(R.string.report_vpn)}: ${stringResource(if (run.env.vpn) R.string.report_on else R.string.report_off)}" +
-                            (run.env.aspida?.let { " · Aspida $it" } ?: ""),
+                        Text(run.env.blocker ?: stringResource(R.string.blocker_not_set), style = MaterialTheme.typography.bodyMedium,
+                            fontWeight = if (run.env.blocker != null) FontWeight.Medium else FontWeight.Normal)
+                        Text("${stringResource(R.string.report_vpn)}: ${stringResource(if (run.env.vpn) R.string.report_on else R.string.report_off)}",
                             style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
                     }
-                    IconButton(onClick = { History.delete(run) }) {
-                        Icon(Icons.Filled.DeleteOutline, stringResource(R.string.delete))
+                    if (!comparing) Column {
+                        IconButton(onClick = { editing = run }) {
+                            Icon(Icons.Filled.Edit, stringResource(R.string.edit_blocker))
+                        }
+                        IconButton(onClick = { History.delete(run); TestState.deleted(run) }) {
+                            Icon(Icons.Filled.DeleteOutline, stringResource(R.string.delete))
+                        }
                     }
                 }
             }
@@ -81,9 +124,17 @@ fun ReportsScreen(onOpen: (Run) -> Unit) {
     if (askClear) AlertDialog(
         onDismissRequest = { askClear = false },
         title = { Text(stringResource(R.string.delete_all_q)) },
-        confirmButton = { TextButton(onClick = { History.clear(); askClear = false }) { Text(stringResource(R.string.delete)) } },
+        confirmButton = { TextButton(onClick = { History.clear(); TestState.back(); askClear = false }) { Text(stringResource(R.string.delete)) } },
         dismissButton = { TextButton(onClick = { askClear = false }) { Text(stringResource(R.string.cancel)) } },
     )
+    editing?.let { run ->
+        BlockerDialog(run.env.blocker ?: Blockers.NONE, allowAuto = false, onSave = { v ->
+            val changed = run.copy(env = run.env.copy(blocker = v.takeUnless { it == Blockers.NONE || it.isBlank() }))
+            History.update(changed)
+            TestState.changed(changed)
+        }, onClose = { editing = null })
+    }
+    compare?.let { CompareDialog(it, actions) { compare = null } }
 }
 
 @Composable

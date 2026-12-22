@@ -56,14 +56,18 @@ data class Environment(
     /** Issuer of the certificate that a user-installed CA signed, i.e. HTTPS filtering was seen. */
     val httpsFilter: String? = null,
     val aspida: String? = null,
+    /** The blocker that was tested: the user's pick, or the one named by the HTTPS-filtering certificate. */
+    val blocker: String? = null,
 ) {
     fun toJson(): JSONObject = JSONObject().put("phone", phone).put("android", android).put("app", appVersion)
         .put("vpn", vpn).put("pdns", privateDns ?: "").put("https", httpsFilter ?: "").put("aspida", aspida ?: "")
+        .put("blocker", blocker ?: "")
 
     companion object {
         fun fromJson(o: JSONObject) = Environment(
             o.optString("phone"), o.optString("android"), o.optString("app"), o.optBoolean("vpn"),
             o.optString("pdns").ifBlank { null }, o.optString("https").ifBlank { null }, o.optString("aspida").ifBlank { null },
+            o.optString("blocker").ifBlank { null },
         )
     }
 }
@@ -109,6 +113,18 @@ object Score {
             shares += c.share
         }
         return if (shares == 0) 0 else Math.round(sum / shares).toInt()
+    }
+
+    /**
+     * How many points of the total score each group lost, biggest first (only groups that lost points).
+     * The numbers add up to about 100 minus the score.
+     */
+    fun lost(results: List<TestResult>): List<Pair<Category, Int>> {
+        val scored = Category.entries.mapNotNull { c -> category(results, c)?.let { c to it } }
+        val shares = scored.sumOf { it.first.share }
+        if (shares == 0) return emptyList()
+        return scored.map { (c, s) -> c to Math.round((100 - s) * c.share.toDouble() / shares).toInt() }
+            .filter { it.second > 0 }.sortedByDescending { it.second }
     }
 
     fun grade(score: Int) = when {

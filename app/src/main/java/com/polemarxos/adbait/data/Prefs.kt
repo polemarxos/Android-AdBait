@@ -12,6 +12,8 @@ data class Settings(
     val autoUpdate: Boolean = true,
     /** The user has read the "don't trust these ads" warning. */
     val warningAccepted: Boolean = false,
+    /** The blocker the user says they test: "" = not set, [Blockers.NONE] = none. */
+    val blocker: String = "",
 )
 
 object Prefs {
@@ -28,6 +30,7 @@ object Prefs {
             theme = runCatching { ThemeMode.valueOf(p.getString("theme", "SYSTEM")!!) }.getOrDefault(ThemeMode.SYSTEM),
             autoUpdate = p.getBoolean("autoUpdate", true),
             warningAccepted = p.getBoolean("warningAccepted", false),
+            blocker = p.getString("blocker", "") ?: "",
         )
     }
 
@@ -40,6 +43,7 @@ object Prefs {
             ?.putString("theme", s.theme.name)
             ?.putBoolean("autoUpdate", s.autoUpdate)
             ?.putBoolean("warningAccepted", s.warningAccepted)
+            ?.putString("blocker", s.blocker)
             ?.apply()
     }
 

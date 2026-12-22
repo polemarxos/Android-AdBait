@@ -55,7 +55,10 @@ A test counts as **blocked** when the name lookup answers 0.0.0.0 / 127.x / a lo
 
 - **Report** — every test (✔ blocked, ✘ got through, – skipped), the score of each group, and what to change in the blocker for each thing that got through. Greek or English, copy or share.
 - **Report for AI** — for ad blocker developers, always in English. It lists every ad that got through with its full address, explains exactly how each test works and what counts as blocked, and asks the AI for code-level fixes ordered by impact.
-- **Reports** tab — the last 20 tests, so you can compare before and after a change.
+- **Which blocker** — Android doesn't tell other apps which app runs the VPN, so you pick the blocker you test on the Test tab (installed blockers are listed first; AdGuard, AdGuard VPN, Aspida, Blokada, RethinkDNS, NetGuard, NextDNS and others, or any name). If you don't pick one and the blocker filters HTTPS, its certificate names it. You can change the blocker of an old report too.
+- **Where points were lost** — under the score, the groups that cost the most points of the total, with how many tests got through in each.
+- **Reports** tab — the last 20 tests, each with its blocker. Tap a report to open it on the Test and Ads tabs, with the Report and Report for AI buttons; "Back to the latest test" closes it.
+- **Compare** — pick two reports to see the score and every group side by side, and only the tests whose result changed (for example two blockers, or before and after a change). Copy or share the comparison.
 
 ## The Ads page
 
@@ -63,7 +66,7 @@ A page full of live ads: three banner sizes, full-screen and rewarded ads (only 
 
 ## Test a computer too
 
-**https://polemarxos.github.io/adbait/** runs the same ad, tracker and ad-script tests in any browser, plus *hidden ad boxes* (element hiding of extensions like uBlock Origin) and *encrypted DNS*. It gives a score, a report and a report for AI, and sends the results nowhere.
+**https://polemarxos.github.io/adbait/** runs the same ad, tracker and ad-script tests in any browser, plus *hidden ad boxes* (element hiding of extensions like uBlock Origin) and *encrypted DNS*. It gives a score, where points were lost, a report and a report for AI, and sends the results nowhere. You can write which blocker you test; the last 20 results are kept in that browser only (`localStorage`), and you can open any of them again or compare two.
 
 How the browser test decides:
 

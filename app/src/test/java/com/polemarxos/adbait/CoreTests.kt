@@ -219,4 +219,53 @@ class CoreTests {
         val out = java.io.File(System.getProperty("outDir") ?: "..", "app/build").apply { mkdirs() }
         java.io.File(out, "webads-test.html").writeText(html)
     }
+
+    @Test fun pointsLostPerGroup() {
+        val res = listOf(r("a1", Category.AD_NETWORKS, Outcome.GOT_THROUGH), r("a2", Category.AD_NETWORKS, Outcome.BLOCKED),
+            r("b1", Category.BYPASS, Outcome.BLOCKED), r("h1", Category.HTTPS_ONLY, Outcome.GOT_THROUGH))
+        val lost = Score.lost(res)
+        // Groups tested: ad networks 25, bypass 25, https 5 = 55 shares. Ad networks lose 50·25/55, HTTPS 100·5/55.
+        assertEquals(listOf(Category.AD_NETWORKS to 23, Category.HTTPS_ONLY to 9), lost)
+        val sum = lost.sumOf { it.second }
+        assertTrue(Math.abs(100 - Score.total(res) - sum) <= 1)
+        assertTrue(Score.lost(listOf(r("x", Category.TRACKERS, Outcome.BLOCKED))).isEmpty())
+    }
+
+    @Test fun compareTwoRuns() {
+        val env = com.polemarxos.adbait.core.Environment(blocker = "AdGuard VPN")
+        val old = Run(1000, env, listOf(r("a", Category.AD_NETWORKS, Outcome.BLOCKED), r("b", Category.TRACKERS, Outcome.GOT_THROUGH),
+            r("gone", Category.TRACKERS, Outcome.BLOCKED), r("same", Category.BYPASS, Outcome.SKIPPED)))
+        val new = Run(2000, env.copy(blocker = "Aspida"), listOf(r("a", Category.AD_NETWORKS, Outcome.GOT_THROUGH),
+            r("b", Category.TRACKERS, Outcome.BLOCKED), r("same", Category.BYPASS, Outcome.SKIPPED), r("added", Category.WEB_ADS, Outcome.BLOCKED)))
+        val c = com.polemarxos.adbait.core.Compare(new, old) // order of the arguments doesn't matter
+        assertEquals(1000L, c.old.time)
+        assertEquals(listOf("a", "b", "gone", "added"), c.changes.map { it.id })
+        val gone = c.changes.first { it.id == "gone" }
+        assertEquals(Outcome.BLOCKED, gone.before); assertNull(gone.after)
+        assertEquals(new.score - old.score, c.scoreChange)
+        val text = com.polemarxos.adbait.export.CompareReport.build(ApplicationProvider.getApplicationContext(), c)
+        assertTrue(text.contains("AdGuard VPN") && text.contains("Aspida") && text.contains("✔ → ✘"))
+    }
+
+    @Test fun blockerName() {
+        val b = com.polemarxos.adbait.data.Blockers
+        assertEquals("AdGuard", b.fromCertificate("AdGuard Personal CA 1A2B"))
+        assertEquals("Aspida", b.fromCertificate("Aspida HTTPS filter"))
+        assertNull(b.fromCertificate("ISRG Root X1"))
+        assertEquals("AdGuard VPN", b.resolve("AdGuard VPN", "AdGuard Personal CA"))
+        assertEquals("AdGuard", b.resolve("", "AdGuard Personal CA"))
+        assertNull(b.resolve(b.NONE, "AdGuard Personal CA"))
+        assertNull(b.resolve("", null))
+        val env = com.polemarxos.adbait.core.Environment(aspida = "1.6.5", blocker = "AdGuard VPN")
+        assertEquals(env, com.polemarxos.adbait.core.Environment.fromJson(env.toJson()))
+        assertNull(com.polemarxos.adbait.core.Environment.fromJson(JSONObject("{\"aspida\":\"1.6.5\"}")).blocker)
+    }
+
+    @Test fun everyKnownBlockerIsVisible() {
+        // Android 11+ hides other apps unless the manifest names them in <queries>.
+        val manifest = java.io.File("src/main/AndroidManifest.xml").takeIf { it.exists() }
+            ?: java.io.File("app/src/main/AndroidManifest.xml")
+        val text = manifest.readText()
+        for (p in com.polemarxos.adbait.data.Blockers.packages) assertTrue(p, text.contains("android:name=\"$p\""))
+    }
 }

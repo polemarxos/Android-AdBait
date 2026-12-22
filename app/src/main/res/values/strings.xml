@@ -71,7 +71,7 @@
     <string name="report_pdns">Private DNS</string>
     <string name="report_https">HTTPS filtering</string>
     <string name="report_https_none">not seen</string>
-    <string name="report_aspida">Aspida</string>
+    <string name="report_aspida">Aspida installed</string>
     <string name="report_score">SCORE: %1$d/100 (%2$s)</string>
     <string name="report_fix_title">What to improve</string>
     <string name="report_all_good">Everything was blocked. Nothing to improve.</string>
@@ -139,4 +139,35 @@
     <string name="log_empty">The log is empty.</string>
     <string name="clear">Clear</string>
     <string name="show_warning">Show the warning again</string>
+
+    <string name="blocker_title">Which blocker are you testing?</string>
+    <string name="blocker_note">Android doesn’t tell other apps which app runs the VPN, so pick it here. Installed blockers are listed first.</string>
+    <string name="blocker_auto">Not set (from the HTTPS certificate, if seen)</string>
+    <string name="blocker_none">None</string>
+    <string name="blocker_other">Other</string>
+    <string name="blocker_other_hint">Blocker name</string>
+    <string name="blocker_line">Blocker: %1$s</string>
+    <string name="blocker_not_set">Blocker: not set</string>
+    <string name="blocker_installed">Installed</string>
+    <string name="blocker_more">Other known blockers</string>
+    <string name="edit_blocker">Change blocker</string>
+    <string name="save">Save</string>
+    <string name="report_blocker">Blocker</string>
+    <string name="report_blocker_none">not set</string>
+    <string name="viewing_report">Report of %1$s</string>
+    <string name="back_to_latest">Back to the latest test</string>
+    <string name="ads_in_report">Ads in this report</string>
+    <string name="leaks_title">Where points were lost</string>
+    <string name="leaks_row">−%1$d points · %2$d got through</string>
+    <string name="report_leaks">Points lost per group</string>
+    <string name="compare">Compare</string>
+    <string name="compare_pick">Pick two reports to compare</string>
+    <string name="compare_title">Comparison</string>
+    <string name="compare_changed">What changed (%1$d)</string>
+    <string name="compare_same">Every test had the same result in both reports.</string>
+    <string name="compare_points">%1$+d points</string>
+    <string name="compare_missing">not in this report</string>
+    <string name="compare_report_title">AdBait — comparison of two tests</string>
+    <string name="compare_before">Before</string>
+    <string name="compare_after">After</string>
 </resources>

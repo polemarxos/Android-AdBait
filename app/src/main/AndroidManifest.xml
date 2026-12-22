@@ -9,7 +9,29 @@
     <uses-permission android:name="com.google.android.gms.permission.AD_ID" tools:node="remove" />
 
     <queries>
+        <package android:name="com.adguard.android" />
+        <package android:name="com.adguard.android.contentblocker" />
+        <package android:name="com.adguard.vpn" />
         <package android:name="com.polemarxos.aspida" />
+        <package android:name="org.blokada.fem.fourteen" />
+        <package android:name="org.blokada.alarm.dnschanger" />
+        <package android:name="org.blokada.origin.alarm" />
+        <package android:name="com.celzero.bravedns" />
+        <package android:name="eu.faircode.netguard" />
+        <package android:name="io.nextdns.NextDNS" />
+        <package android:name="org.jak_linux.dns66" />
+        <package android:name="dnsfilter.android" />
+        <package android:name="net.kollnig.missioncontrol" />
+        <package android:name="net.kollnig.missioncontrol.fdroid" />
+        <package android:name="pan.alexander.tordnscrypt" />
+        <package android:name="pan.alexander.tordnscrypt.gp" />
+        <package android:name="pan.alexander.tordnscrypt.stable" />
+        <package android:name="com.duckduckgo.mobile.android" />
+        <package android:name="com.cloudflare.onedotonedotone" />
+        <package android:name="app.intra" />
+        <package android:name="org.adaway" />
+        <package android:name="net.mullvad.mullvadvpn" />
+        <package android:name="ch.protonvpn.android" />
     </queries>
 
     <application
