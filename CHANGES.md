@@ -1,5 +1,8 @@
 # Changes
 
+## 1.3.1
+- Appodeal is now tested at rri.appodeal.com: the old address didn't answer even without an ad blocker, so it always looked blocked.
+
 ## 1.3.0
 - New group "Hidden names": 8 trackers hidden under a big site's own name (CNAME cloaking) and 5 ad/tracker domains reached under a new random name on every test, which only a blocker that blocks whole domains can stop.
 - New group "Phone maker telemetry": 18 telemetry and system-ad servers of Xiaomi, Samsung, Huawei, OPPO/realme/OnePlus and vivo; your own phone's maker counts double.

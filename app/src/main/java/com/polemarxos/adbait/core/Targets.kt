@@ -79,7 +79,7 @@ object Targets {
         Target("ad-liftoff", "Liftoff impressions", "https://impression-east.liftoff.io/"),
         Target("ad-mobfox", "MobFox", "https://my.mobfox.com/"),
         Target("ad-bidmachine", "BidMachine", "https://api.bidmachine.io/"),
-        Target("ad-appodeal", "Appodeal (games)", "https://a.appbaqend.com/"),
+        Target("ad-appodeal", "Appodeal (games)", "https://rri.appodeal.com/"),
         Target("ad-admost", "AdMost mediation (games)", "https://med-api.admost.com/"),
     )
 
