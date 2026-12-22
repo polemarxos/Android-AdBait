@@ -22,6 +22,7 @@ object TargetsJson {
             .put("AD_NETWORKS", list(Targets.adNetworks))
             .put("TRACKERS", list(Targets.trackers))
             .put("WEB_ADS", list(Targets.web))
+            .put("HIDDEN", list(Targets.cloaked + Targets.wildcard))
             .put("HTTPS_ONLY", list(Targets.httpsOnly))
         val shares = JSONObject().apply { Category.entries.forEach { put(it.name, it.share) } }
         return JSONObject()

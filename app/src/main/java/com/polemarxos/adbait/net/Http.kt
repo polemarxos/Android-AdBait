@@ -146,7 +146,7 @@ object Http {
         is InterruptedIOException -> "timeout"
         is ConnectException -> if (e.message?.contains("EPERM") == true) "not allowed (EPERM)" else "connection refused"
         is NoRouteToHostException -> "no route"
-        is SSLException -> "TLS failed"
+        is SSLException -> if (certificateProblem(e)) CERT_ERROR else "TLS failed"
         is SocketException -> when {
             e.message?.contains("EPERM") == true -> "not allowed (EPERM)"
             e.message?.contains("reset", true) == true -> "connection reset"
@@ -154,6 +154,19 @@ object Http {
         }
         is IOException -> e.message?.take(60)?.let { "I/O: $it" } ?: "I/O error"
         else -> e.javaClass.simpleName
+    }
+
+    /** The server answered TLS, but its certificate isn't valid for this name (or isn't trusted). */
+    const val CERT_ERROR = "TLS certificate not valid"
+
+    private fun certificateProblem(e: Throwable): Boolean {
+        var c: Throwable? = e
+        while (c != null) {
+            if (c is javax.net.ssl.SSLPeerUnverifiedException || c is java.security.cert.CertificateException ||
+                c is java.security.cert.CertPathValidatorException) return true
+            c = c.cause
+        }
+        return false
     }
 
     fun isBlockedAnswer(addresses: List<InetAddress>): Boolean =

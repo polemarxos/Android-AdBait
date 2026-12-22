@@ -48,11 +48,13 @@ import org.robolectric.shadows.ShadowDialog
 import java.io.File
 import java.util.Calendar
 import java.util.Locale
+import androidx.compose.foundation.layout.padding
+import androidx.compose.ui.unit.dp
 
 object Demo {
     val now: Long = Calendar.getInstance().apply { set(2026, 11, 21, 19, 30, 0) }.timeInMillis
     private val through = setOf("ad-taboola", "ad-mgid", "tr-clarity", "tr-onesignal", "w-mgid", "b-doh-name", "b-dot",
-        "b-quic", "h-prebid", "h-bab")
+        "b-quic", "hd-wizaly", "hd-rnd-kochava", "hd-rnd-appsflyer", "tm-mi-stat-intl", "tm-sam-ads", "tm-vivo-stat")
 
     private fun res(id: String, c: Category, name: String, target: String, fix: Fix, w: Int = 1): TestResult {
         val o = when {
@@ -92,7 +94,9 @@ object Demo {
                 res("b-novpn", Category.BYPASS, "Going around the VPN", Targets.BYPASS_HOST, Fix.NO_BYPASS, 2),
                 res("b-http", Category.BYPASS, "Ad over plain HTTP (port 80)", Targets.BYPASS_HOST, Fix.CLEARTEXT),
             ) +
-            Targets.httpsOnly.map { res(it.id, Category.HTTPS_ONLY, it.name, it.host, Fix.HTTPS_FILTERING) },
+            Targets.cloaked.map { res(it.id, Category.HIDDEN, it.name, it.host, Fix.CNAME) } +
+            Targets.wildcard.map { res(it.id, Category.HIDDEN, it.name, it.host.replace("*", "k3x9q2m7ab"), Fix.WHOLE_DOMAIN) } +
+            Targets.telemetry.map { res(it.id, Category.TELEMETRY, it.name, it.host, Fix.TELEMETRY, if ("xiaomi" in it.vendor) 2 else 1) },
     )
     val older = run.copy(time = now - 26 * 3600_000L, env = run.env.copy(blocker = "Aspida"), results = run.results.map {
         if (it.category == Category.TRACKERS && it.id.hashCode() % 3 == 0) it.copy(outcome = Outcome.GOT_THROUGH) else it
@@ -174,6 +178,20 @@ class Screens {
             shot.show(lang, dark, scale) { ReportDialog(Demo.run, NoActions, startAi = true) {} }
             shot.saveDialog("$tag-ai")
             ShadowDialog.getLatestDialog()?.dismiss()
+            // Every group card of the demo run, with where points were lost.
+            shot.show(lang, dark, scale) {
+                androidx.compose.material3.Surface {
+                    androidx.compose.foundation.layout.Column(androidx.compose.ui.Modifier.padding(16.dp),
+                        verticalArrangement = androidx.compose.foundation.layout.Arrangement.spacedBy(10.dp)) {
+                        com.polemarxos.adbait.ui.LeaksCard(Demo.run)
+                        for (c in listOf(Category.AD_NETWORKS, Category.HIDDEN, Category.TELEMETRY, Category.BYPASS)) {
+                            val l = Demo.run.results.filter { it.category == c }
+                            com.polemarxos.adbait.ui.CategoryCard(c, l, com.polemarxos.adbait.core.Score.category(Demo.run.results, c))
+                        }
+                    }
+                }
+            }
+            shot.save("$tag-groups")
             // An older report opened from the Reports tab.
             TestState.view(Demo.older)
             shot.show(lang, dark, scale) { App(NoActions, lang, true, Tab.TEST, vpnOverride = true) }

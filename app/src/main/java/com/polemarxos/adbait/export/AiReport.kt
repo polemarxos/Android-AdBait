@@ -21,7 +21,7 @@ import java.util.TimeZone
  */
 object AiReport {
     private val urls: Map<String, String> by lazy {
-        (Targets.adNetworks + Targets.trackers + Targets.httpsOnly + Targets.web + Runner.cleartext)
+        (Targets.adNetworks + Targets.trackers + Targets.httpsOnly + Targets.web + Targets.cloaked + Targets.telemetry + Runner.cleartext)
             .associate { it.id to it.url } +
             AppAds.Kind.entries.associate { it.id to "ad unit ${it.unit}" } +
             mapOf(
@@ -73,22 +73,38 @@ object AiReport {
             "With a VPN active: every Network that is NOT_VPN + INTERNET (Wi-Fi/mobile) is used directly via Network.socketFactory " +
                 "and Network.getAllByName (like an app that binds to the underlying network). Works only when the VPN allows bypass " +
                 "(VpnService.Builder.allowBypass) or the app is excluded. HTTP status = got through; EPERM/failure = blocked. Skipped without a VPN."
+        r.category == Category.HIDDEN && r.id.startsWith("hd-rnd") ->
+            "A new random 10-letter name under the domain on every test (here ${r.target}): the domain answers DNS for any name. " +
+                "Same check as below (system DNS, then HTTPS GET). Got through = the blocker only knows listed names, " +
+                "not the whole domain (no wildcard/parent-domain blocking). " + SITE_RULES
+        r.category == Category.HIDDEN ->
+            "CNAME cloaking: a first-party name of the site that is a CNAME to a tracker company. Blocked by the AdGuard CNAME " +
+                "disguised-trackers list or by following the CNAME chain to the tracker (CNAME uncloaking). " + SITE_RULES
+        r.category == Category.TELEMETRY ->
+            "Telemetry/ads server of a phone maker (HaGeZi native lists, also in AdGuard DNS filter/OISD); weight 2 when it is " +
+                "the maker of this phone. " + SITE_RULES
         target(r.id)?.img != null ->
             "System DNS lookup, then HTTPS GET of a picture with OkHttp. Got through only if the real ${target(r.id)?.img?.first}×${target(r.id)?.img?.second} " +
                 "picture arrived (other DoubleClick requests get an empty stand-in from uBlock filters, which can't be told apart). " +
                 "A stand-in picture (1×1, 2×2, 3×2, 32×32), a stand-in file, a refusal, a DNS sinkhole or a connection failure = blocked."
-        else ->
-            "System DNS lookup (InetAddress.getAllByName, i.e. through the VPN's DNS), then ${if (r.id == "b-http") "plain HTTP on port 80" else "HTTPS"} " +
+        r.id == "b-http" -> SITE_RULES.replace("then HTTPS GET", "then plain HTTP on port 80 GET")
+        else -> SITE_RULES
+    }
+
+    private const val SITE_RULES =
+            "System DNS lookup (InetAddress.getAllByName, i.e. through the VPN's DNS), then HTTPS " +
                 "GET with OkHttp (HTTP/1.1, pinned to the resolved addresses, no redirects followed, body read up to 4 MB). Blocked = answer 0.0.0.0/::/127.x/private " +
                 "address, no DNS answer (only if DoH confirms the name exists; otherwise skipped), or connection/TLS failure. " +
                 "A body identical to one of the 99 uBlock Origin / AdGuard stand-in files (SHA-256) = blocked. When the answer came through " +
                 "a user-installed certificate (HTTPS filtering) or plain HTTP, the blocker may have written it: then for an ad script " +
                 "a refusal (non-2xx), an empty answer or one under 2 KB (every real script in the list is over 4 KB) = blocked. " +
-                "Otherwise any HTTP status = got through."
-    }
+                "Otherwise any HTTP status = got through. A TLS certificate error counts as got through only when the " +
+                "server's address is one that DoH (dns.google/cloudflare) also gives for the name (the real server answered); " +
+                "otherwise it was a blocker's block page = blocked."
 
     private fun target(id: String) =
-        (Targets.adNetworks + Targets.trackers + Targets.httpsOnly + Targets.web).firstOrNull { it.id == id }
+        (Targets.adNetworks + Targets.trackers + Targets.httpsOnly + Targets.web + Targets.cloaked + Targets.wildcard + Targets.telemetry)
+            .firstOrNull { it.id == id }
 
     private fun groupName(c: Category) = when (c) {
         Category.AD_NETWORKS -> "Ad networks"
@@ -96,6 +112,8 @@ object AiReport {
         Category.APP_ADS -> "In-app ads (ad SDK)"
         Category.WEB_ADS -> "Ads in web pages (WebView)"
         Category.BYPASS -> "Bypass techniques"
+        Category.HIDDEN -> "Hidden names (CNAME cloaking, random sub-names)"
+        Category.TELEMETRY -> "Phone maker telemetry"
         Category.HTTPS_ONLY -> "Ad scripts on clean servers (need HTTPS/URL filtering)"
     }
 
@@ -164,10 +182,13 @@ object AiReport {
         sb.appendLine("## How the tests decide (all groups)")
         listOf(
             Category.AD_NETWORKS to "ad-adsense", Category.APP_ADS to AppAds.Kind.INTERSTITIAL.id, Category.WEB_ADS to "w-adsense",
+            Category.HIDDEN to "hd-adobe", Category.HIDDEN to "hd-rnd-xandr", Category.TELEMETRY to "tm-mi-track",
         ).forEach { (c, id) ->
             sb.appendLine("- ${groupName(c)}: ${method(TestResult(id, c, "", "", Outcome.BLOCKED, ""))}")
         }
-        sb.appendLine("- Trackers and ad scripts on clean servers: same method as ad networks.")
+        sb.appendLine("- Trackers and ad scripts on clean servers: same method as ad networks. Ad scripts on clean servers " +
+            "(cdn.jsdelivr.net) are only tested and counted when HTTPS filtering was seen: a DNS/VPN blocker can't block them " +
+            "without breaking apps, and since Android 7 normal apps don't trust user-installed certificates anyway.")
         sb.appendLine("- Before testing, two normal sites (www.gstatic.com/generate_204, www.wikipedia.org) must load; otherwise the test stops as offline.")
         return sb.toString()
     }

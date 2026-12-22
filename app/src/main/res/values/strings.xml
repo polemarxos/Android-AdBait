@@ -43,7 +43,7 @@
     <string name="cat_app_ads_desc">Real test ads from Google\'s in-app ad kit, the one most apps use.</string>
     <string name="cat_web_ads_desc">Ad files loaded inside a web page (WebView), like in browsers and in-app pages.</string>
     <string name="cat_bypass_desc">Ways an app can reach an ad server around a VPN ad blocker: its own DNS, other ports, IPv6, QUIC, or going around the VPN.</string>
-    <string name="cat_https_only_desc">Ad scripts on ordinary, useful servers. Only HTTPS filtering can block these; DNS blocking can\'t.</string>
+    <string name="cat_https_only_desc">Ad scripts on ordinary, useful servers. Only HTTPS filtering can block these; DNS blocking can’t. Shown only when HTTPS filtering was seen.</string>
 
     <string name="outcome_blocked">Blocked</string>
     <string name="outcome_through">Got through</string>
@@ -158,7 +158,6 @@
     <string name="back_to_latest">Back to the latest test</string>
     <string name="ads_in_report">Ads in this report</string>
     <string name="leaks_title">Where points were lost</string>
-    <string name="leaks_row">−%1$d points · %2$d got through</string>
     <string name="report_leaks">Points lost per group</string>
     <string name="compare">Compare</string>
     <string name="compare_pick">Pick two reports to compare</string>
@@ -170,4 +169,15 @@
     <string name="compare_report_title">AdBait — comparison of two tests</string>
     <string name="compare_before">Before</string>
     <string name="compare_after">After</string>
+    <string name="cat_hidden">Hidden names</string>
+    <string name="cat_hidden_desc">Trackers under the site’s own name (CNAME cloaking) and a new random name under ad domains on every test. Only a blocker that follows CNAMEs or blocks whole domains stops them.</string>
+    <string name="cat_telemetry">Phone maker telemetry</string>
+    <string name="cat_telemetry_desc">Usage data and system ads that phones send to their maker (Xiaomi, Samsung, Huawei, OPPO/realme/OnePlus, vivo). Your phone’s maker counts double.</string>
+    <string name="fix_cname">Trackers hidden under a site’s own name got through. Turn on CNAME blocking (follow the CNAME to the tracker) or add a list of CNAME-cloaked trackers (AdGuard CNAME trackers).</string>
+    <string name="fix_whole_domain">A new name under a known ad domain got through: the blocker only knows listed names. Block the whole domain and all its sub-names (wildcard / parent-domain blocking).</string>
+    <string name="fix_telemetry">The phone maker’s telemetry or system ads got through. Add the maker’s list (for example HaGeZi “native” lists for Xiaomi, Samsung, Huawei, OPPO/realme, vivo).</string>
+    <plurals name="leaks_row">
+        <item quantity="one">−%1$d point · %2$d got through</item>
+        <item quantity="other">−%1$d points · %2$d got through</item>
+    </plurals>
 </resources>

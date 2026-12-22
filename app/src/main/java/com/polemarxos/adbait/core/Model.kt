@@ -5,11 +5,16 @@ import org.json.JSONObject
 
 /** The groups of the test. [share] = how much of the total score the group is worth. */
 enum class Category(val share: Int) {
-    AD_NETWORKS(25),
+    AD_NETWORKS(20),
     TRACKERS(15),
-    APP_ADS(15),
-    WEB_ADS(15),
-    BYPASS(25),
+    APP_ADS(10),
+    WEB_ADS(10),
+    BYPASS(20),
+    /** Ad and tracker servers under other names: CNAME cloaking and random sub-names. */
+    HIDDEN(10),
+    /** What the phone itself sends to its maker. */
+    TELEMETRY(10),
+    /** Only tested (and shown) when HTTPS filtering was seen: nothing else can block these without breaking apps. */
     HTTPS_ONLY(5),
 }
 
@@ -18,7 +23,7 @@ enum class Outcome { BLOCKED, GOT_THROUGH, SKIPPED }
 /** What to tell the user when a test got through. */
 enum class Fix {
     ADD_LISTS, BLOCK_DOH, BLOCK_PLAIN_DNS, BLOCK_DOT, ROUTE_IPV6, BLOCK_QUIC,
-    NO_BYPASS, CLEARTEXT, HTTPS_FILTERING, APP_SDK, WEBVIEW
+    NO_BYPASS, CLEARTEXT, HTTPS_FILTERING, APP_SDK, WEBVIEW, CNAME, WHOLE_DOMAIN, TELEMETRY
 }
 
 data class TestResult(

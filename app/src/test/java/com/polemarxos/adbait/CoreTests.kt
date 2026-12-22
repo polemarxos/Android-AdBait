@@ -124,7 +124,9 @@ class CoreTests {
     @Test fun aiReport() {
         val ctx = ApplicationProvider.getApplicationContext<android.content.Context>()
         val text = com.polemarxos.adbait.export.AiReport.build(ctx, Demo.run)
-        assertTrue(text.contains("## Got through (10)"))
+        assertTrue(text.contains("## Got through (14)"))
+        assertTrue(text.contains("CNAME cloaking") && text.contains("random 10-letter name") && text.contains("weight 2 when it is"))
+        assertTrue(text.contains("k3x9q2m7ab.kochava.com"))
         assertTrue(text.contains("https://cdn.taboola.com/"))
         assertTrue(text.contains("Version Negotiation"))
         assertTrue(text.contains("[b-ipv6]"))
@@ -224,8 +226,8 @@ class CoreTests {
         val res = listOf(r("a1", Category.AD_NETWORKS, Outcome.GOT_THROUGH), r("a2", Category.AD_NETWORKS, Outcome.BLOCKED),
             r("b1", Category.BYPASS, Outcome.BLOCKED), r("h1", Category.HTTPS_ONLY, Outcome.GOT_THROUGH))
         val lost = Score.lost(res)
-        // Groups tested: ad networks 25, bypass 25, https 5 = 55 shares. Ad networks lose 50·25/55, HTTPS 100·5/55.
-        assertEquals(listOf(Category.AD_NETWORKS to 23, Category.HTTPS_ONLY to 9), lost)
+        // Groups tested: ad networks 20, bypass 20, https 5 = 45 shares. Ad networks lose 50·20/45, HTTPS 100·5/45.
+        assertEquals(listOf(Category.AD_NETWORKS to 22, Category.HTTPS_ONLY to 11), lost)
         val sum = lost.sumOf { it.second }
         assertTrue(Math.abs(100 - Score.total(res) - sum) <= 1)
         assertTrue(Score.lost(listOf(r("x", Category.TRACKERS, Outcome.BLOCKED))).isEmpty())
@@ -267,5 +269,27 @@ class CoreTests {
             ?: java.io.File("app/src/main/AndroidManifest.xml")
         val text = manifest.readText()
         for (p in com.polemarxos.adbait.data.Blockers.packages) assertTrue(p, text.contains("android:name=\"$p\""))
+    }
+
+    @Test fun newGroups() {
+        assertEquals(100, Category.entries.sumOf { it.share })
+        val all = Targets.adNetworks + Targets.trackers + Targets.web + Targets.httpsOnly + Targets.cloaked + Targets.wildcard + Targets.telemetry
+        assertEquals("ids are unique", all.size, all.map { it.id }.toSet().size)
+        assertEquals(50, Targets.adNetworks.size)
+        assertEquals(13, Targets.cloaked.size + Targets.wildcard.size)
+        assertEquals(18, Targets.telemetry.size)
+        // A new random name each time, never the "*".
+        val a = Runner.withRandomName(Targets.wildcard[0]); val b = Runner.withRandomName(Targets.wildcard[0])
+        assertFalse(a.url.contains("*")); assertTrue(a.host != b.host); assertTrue(a.host.endsWith(".safeframe.googlesyndication.com"))
+        assertTrue(Regex("^[a-z0-9]{10}$").matches(a.host.substringBefore('.')))
+        // The phone's own maker counts double.
+        val mi = Targets.telemetry.first { it.id == "tm-mi-track" }
+        assertEquals(2, Runner.telemetryWeight(mi, "xiaomi")); assertEquals(2, Runner.telemetryWeight(mi, "redmi"))
+        assertEquals(1, Runner.telemetryWeight(mi, "samsung"))
+        // HTTPS-only tests only with HTTPS filtering.
+        assertFalse(Runner.plannedIds(false).any { it.startsWith("h-") })
+        assertEquals(3, Runner.plannedIds(true).count { it.startsWith("h-") })
+        assertTrue(com.polemarxos.adbait.net.Probes.sameNet("34.120.23.240", "34.120.88.80"))
+        assertFalse(com.polemarxos.adbait.net.Probes.sameNet("34.120.23.240", "45.90.28.1"))
     }
 }

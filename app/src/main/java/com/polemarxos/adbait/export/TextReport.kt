@@ -18,6 +18,8 @@ object TextReport {
         Category.APP_ADS -> R.string.cat_app_ads
         Category.WEB_ADS -> R.string.cat_web_ads
         Category.BYPASS -> R.string.cat_bypass
+        Category.HIDDEN -> R.string.cat_hidden
+        Category.TELEMETRY -> R.string.cat_telemetry
         Category.HTTPS_ONLY -> R.string.cat_https_only
     }
 
@@ -27,6 +29,8 @@ object TextReport {
         Category.APP_ADS -> R.string.cat_app_ads_desc
         Category.WEB_ADS -> R.string.cat_web_ads_desc
         Category.BYPASS -> R.string.cat_bypass_desc
+        Category.HIDDEN -> R.string.cat_hidden_desc
+        Category.TELEMETRY -> R.string.cat_telemetry_desc
         Category.HTTPS_ONLY -> R.string.cat_https_only_desc
     }
 
@@ -49,6 +53,9 @@ object TextReport {
         Fix.HTTPS_FILTERING -> R.string.fix_https_filtering
         Fix.APP_SDK -> R.string.fix_app_sdk
         Fix.WEBVIEW -> R.string.fix_webview
+        Fix.CNAME -> R.string.fix_cname
+        Fix.WHOLE_DOMAIN -> R.string.fix_whole_domain
+        Fix.TELEMETRY -> R.string.fix_telemetry
     }
 
     fun build(context: Context, run: Run): String {

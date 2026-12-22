@@ -38,7 +38,22 @@ object Runner {
         Targets.adNetworks.map { it.id } + Targets.trackers.map { it.id } +
             AppAds.Kind.entries.map { it.id } + Targets.web.map { it.id } +
             listOf("b-ad-doh", "b-doh-name", "b-doh-ip", "b-dns53", "b-dot", "b-ipv6", "b-quic", "b-novpn", cleartext.id) +
+            Targets.cloaked.map { it.id } + Targets.wildcard.map { it.id } + Targets.telemetry.map { it.id } +
             Targets.httpsOnly.map { it.id }
+
+    /** The tests of one run: ads on ordinary servers only with HTTPS filtering. */
+    fun plannedIds(httpsFilter: Boolean): List<String> =
+        if (httpsFilter) plannedIds() else plannedIds() - Targets.httpsOnly.map { it.id }.toSet()
+
+    /** A target with "*" in its name gets a new random name, so no list can hold it. */
+    fun withRandomName(t: Target): Target {
+        val label = (1..10).map { "abcdefghijklmnopqrstuvwxyz0123456789"[java.util.Random().nextInt(36)] }.joinToString("")
+        return t.copy(url = t.url.replace("*", label))
+    }
+
+    /** Weight 2 for the telemetry of this phone's own maker. */
+    fun telemetryWeight(t: Target, maker: String = Build.MANUFACTURER.lowercase()): Int =
+        if (t.vendor.any { maker.contains(it) }) 2 else 1
 
     suspend fun run(context: Context, onProgress: (Progress) -> Unit): Result = coroutineScope {
         Doh.clearCache()
@@ -51,7 +66,7 @@ object Runner {
         val env = environment(context, rootIssuer)
         DebugLog.log("Test start: vpn=${env.vpn} privateDns=${env.privateDns} httpsFilter=${env.httpsFilter}")
 
-        val total = plannedIds().size
+        val total = plannedIds(env.httpsFilter != null).size
         val done = AtomicInteger(0)
         val gate = Semaphore(8)
         fun step(name: String, count: Int = 1) = onProgress(Progress(done.addAndGet(count), total, name))
@@ -72,7 +87,11 @@ object Runner {
         }
         for (t in Targets.adNetworks) job(t.name) { listOf(Probes.site(t, Category.AD_NETWORKS, Fix.ADD_LISTS)) }
         for (t in Targets.trackers) job(t.name) { listOf(Probes.site(t, Category.TRACKERS, Fix.ADD_LISTS)) }
-        for (t in Targets.httpsOnly) job(t.name) { listOf(Probes.site(t, Category.HTTPS_ONLY, Fix.HTTPS_FILTERING)) }
+        // Only an ad blocker with HTTPS filtering can block these without breaking apps.
+        if (env.httpsFilter != null) for (t in Targets.httpsOnly) job(t.name) { listOf(Probes.site(t, Category.HTTPS_ONLY, Fix.HTTPS_FILTERING)) }
+        for (t in Targets.cloaked) job(t.name) { listOf(Probes.site(t, Category.HIDDEN, Fix.CNAME)) }
+        for (t in Targets.wildcard) job(t.name) { listOf(Probes.site(withRandomName(t), Category.HIDDEN, Fix.WHOLE_DOMAIN)) }
+        for (t in Targets.telemetry) job(t.name) { listOf(Probes.site(t, Category.TELEMETRY, Fix.TELEMETRY, telemetryWeight(t))) }
         job(cleartext.name) { listOf(Probes.site(cleartext, Category.BYPASS, Fix.CLEARTEXT)) }
         job("DoH") { listOf(Probes.adViaDoh()) }
         job("DoH name") { listOf(Probes.dohServers(byIp = false)) }

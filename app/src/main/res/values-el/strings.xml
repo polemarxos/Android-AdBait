@@ -43,7 +43,7 @@
     <string name="cat_app_ads_desc">Πραγματικές δοκιμαστικές διαφημίσεις από το εργαλείο διαφημίσεων της Google που χρησιμοποιούν οι περισσότερες εφαρμογές.</string>
     <string name="cat_web_ads_desc">Αρχεία διαφημίσεων μέσα σε ιστοσελίδα (WebView), όπως στους browsers και στις σελίδες μέσα σε εφαρμογές.</string>
     <string name="cat_bypass_desc">Τρόποι με τους οποίους μια εφαρμογή φτάνει σε server διαφημίσεων γύρω από ένα VPN ad blocker: δικό της DNS, άλλες θύρες, IPv6, QUIC ή έξω από το VPN.</string>
-    <string name="cat_https_only_desc">Scripts διαφημίσεων σε κοινούς, χρήσιμους servers. Μόνο το φιλτράρισμα HTTPS τα μπλοκάρει· το μπλοκάρισμα μέσω DNS όχι.</string>
+    <string name="cat_https_only_desc">Scripts διαφημίσεων σε κοινούς, χρήσιμους servers. Μόνο το φιλτράρισμα HTTPS τα μπλοκάρει· το μπλοκάρισμα μέσω DNS όχι. Φαίνεται μόνο όταν εντοπιστεί φιλτράρισμα HTTPS.</string>
 
     <string name="outcome_blocked">Μπλοκαρίστηκε</string>
     <string name="outcome_through">Πέρασε</string>
@@ -158,7 +158,6 @@
     <string name="back_to_latest">Πίσω στον τελευταίο έλεγχο</string>
     <string name="ads_in_report">Διαφημίσεις σε αυτή την αναφορά</string>
     <string name="leaks_title">Πού χάθηκαν πόντοι</string>
-    <string name="leaks_row">−%1$d πόντοι · πέρασαν %2$d</string>
     <string name="report_leaks">Πόντοι που χάθηκαν ανά ομάδα</string>
     <string name="compare">Σύγκριση</string>
     <string name="compare_pick">Διάλεξε δύο αναφορές για σύγκριση</string>
@@ -170,4 +169,15 @@
     <string name="compare_report_title">AdBait — σύγκριση δύο ελέγχων</string>
     <string name="compare_before">Πριν</string>
     <string name="compare_after">Μετά</string>
+    <string name="cat_hidden">Κρυμμένες διευθύνσεις</string>
+    <string name="cat_hidden_desc">Trackers κάτω από το όνομα του ίδιου του site (CNAME cloaking) και ένα καινούργιο τυχαίο όνομα κάτω από διευθύνσεις διαφημίσεων σε κάθε έλεγχο. Τα σταματά μόνο blocker που ακολουθεί τα CNAME ή κόβει ολόκληρα domains.</string>
+    <string name="cat_telemetry">Τηλεμετρία κινητού</string>
+    <string name="cat_telemetry_desc">Δεδομένα χρήσης και διαφημίσεις συστήματος που στέλνουν τα κινητά στον κατασκευαστή τους (Xiaomi, Samsung, Huawei, OPPO/realme/OnePlus, vivo). Ο κατασκευαστής του δικού σου κινητού μετράει διπλά.</string>
+    <string name="fix_cname">Πέρασαν trackers κρυμμένοι κάτω από το όνομα ενός site. Ενεργοποίησε το μπλοκάρισμα CNAME (να ακολουθεί το CNAME ως τον tracker) ή πρόσθεσε λίστα κρυμμένων trackers (AdGuard CNAME trackers).</string>
+    <string name="fix_whole_domain">Πέρασε καινούργιο όνομα κάτω από γνωστό domain διαφημίσεων: το blocker ξέρει μόνο τα ονόματα της λίστας. Μπλόκαρε ολόκληρο το domain και όλα τα υπο-ονόματά του (wildcard).</string>
+    <string name="fix_telemetry">Πέρασε τηλεμετρία ή διαφημίσεις συστήματος του κατασκευαστή. Πρόσθεσε τη λίστα του κατασκευαστή (π.χ. τις «native» λίστες του HaGeZi για Xiaomi, Samsung, Huawei, OPPO/realme, vivo).</string>
+    <plurals name="leaks_row">
+        <item quantity="one">−%1$d πόντος · πέρασαν %2$d</item>
+        <item quantity="other">−%1$d πόντοι · πέρασαν %2$d</item>
+    </plurals>
 </resources>

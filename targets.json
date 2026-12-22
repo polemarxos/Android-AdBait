@@ -1,6 +1,6 @@
 {
   "app": "AdBait",
-  "version": "1.2.0",
+  "version": "1.3.0",
   "controls": [
     {
       "id": "c-gstatic",
@@ -171,6 +171,111 @@
         "id": "ad-mintegral",
         "name": "Mintegral",
         "url": "https://analytics.rayjump.com/"
+      },
+      {
+        "id": "ad-max",
+        "name": "AppLovin MAX (games)",
+        "url": "https://ms.applovin.com/"
+      },
+      {
+        "id": "ad-unity-cfg",
+        "name": "Unity Ads settings (games)",
+        "url": "https://config.unityads.unity3d.com/"
+      },
+      {
+        "id": "ad-levelplay",
+        "name": "Unity LevelPlay mediation (games)",
+        "url": "https://o-sdk.mediation.unity3d.com/"
+      },
+      {
+        "id": "ad-is-ssp",
+        "name": "ironSource ads (games)",
+        "url": "https://outcome-ssp.supersonicads.com/"
+      },
+      {
+        "id": "ad-pangle",
+        "name": "Pangle by TikTok (games)",
+        "url": "https://api16-access-ttp.tiktokpangle.us/"
+      },
+      {
+        "id": "ad-mintegral-cfg",
+        "name": "Mintegral settings (games)",
+        "url": "https://setting.rayjump.com/"
+      },
+      {
+        "id": "ad-moloco",
+        "name": "Moloco (games)",
+        "url": "https://sdkapi.dsp-api.moloco.com/"
+      },
+      {
+        "id": "ad-dt",
+        "name": "Digital Turbine / Fyber (games)",
+        "url": "https://wv.inner-active.mobi/"
+      },
+      {
+        "id": "ad-yandex-mob",
+        "name": "Yandex Mobile Ads",
+        "url": "https://mobile.yandexadexchange.net/"
+      },
+      {
+        "id": "ad-verve",
+        "name": "Verve / PubNative",
+        "url": "https://api.pubnative.net/"
+      },
+      {
+        "id": "ad-tapjoy",
+        "name": "Tapjoy offerwall (games)",
+        "url": "https://ws.tapjoyads.com/"
+      },
+      {
+        "id": "ad-kidoz",
+        "name": "Kidoz (kids' games)",
+        "url": "https://sdk-api.kidoz.net/"
+      },
+      {
+        "id": "ad-chartboost-ads",
+        "name": "Chartboost ads (games)",
+        "url": "https://da.chartboost.com/"
+      },
+      {
+        "id": "ad-vungle-cfg",
+        "name": "Liftoff / Vungle settings",
+        "url": "https://config.ads.vungle.com/"
+      },
+      {
+        "id": "ad-inmobi-sdk",
+        "name": "InMobi app ads",
+        "url": "https://sdkm.w.inmobi.com/"
+      },
+      {
+        "id": "ad-amazon-mob",
+        "name": "Amazon app ads",
+        "url": "https://mads.amazon-adsystem.com/"
+      },
+      {
+        "id": "ad-liftoff",
+        "name": "Liftoff impressions",
+        "url": "https://impression-east.liftoff.io/"
+      },
+      {
+        "id": "ad-mobfox",
+        "name": "MobFox",
+        "url": "https://my.mobfox.com/"
+      },
+      {
+        "id": "ad-bidmachine",
+        "name": "BidMachine",
+        "url": "https://api.bidmachine.io/"
+      },
+      {
+        "id": "ad-appodeal",
+        "name": "Appodeal (games)",
+        "url": "https://a.appbaqend.com/"
+      },
+      {
+        "id": "ad-admost",
+        "name": "AdMost mediation (games)",
+        "url": "https://med-api.admost.com/"
       }
     ],
     "TRACKERS": [
@@ -357,6 +462,73 @@
         "check": "typeof google_tag_manager==='object'&&typeof google_tag_data==='object'&&!!google_tag_data.tidr"
       }
     ],
+    "HIDDEN": [
+      {
+        "id": "hd-adobe",
+        "name": "Adobe Analytics as smetrics.cnn.com",
+        "url": "https://smetrics.cnn.com/"
+      },
+      {
+        "id": "hd-adobe-dc",
+        "name": "Adobe Experience Platform as sa.adidas.at",
+        "url": "https://sa.adidas.at/"
+      },
+      {
+        "id": "hd-eulerian",
+        "name": "Eulerian as ea.carrefour.fr",
+        "url": "https://ea.carrefour.fr/"
+      },
+      {
+        "id": "hd-commanders",
+        "name": "Commanders Act as data.decathlon.fr",
+        "url": "https://data.decathlon.fr/"
+      },
+      {
+        "id": "hd-wizaly",
+        "name": "Wizaly as tk.airfrance.be",
+        "url": "https://tk.airfrance.be/"
+      },
+      {
+        "id": "hd-webtrekk",
+        "name": "Mapp / Webtrekk as wt.generali.de",
+        "url": "https://wt.generali.de/"
+      },
+      {
+        "id": "hd-stape",
+        "name": "Stape (server-side tags) as data.axa.de",
+        "url": "https://data.axa.de/"
+      },
+      {
+        "id": "hd-etracker",
+        "name": "etracker as tracking.360products.de",
+        "url": "https://tracking.360products.de/"
+      },
+      {
+        "id": "hd-rnd-google",
+        "name": "Random name under Google's ad frames",
+        "url": "https://*.safeframe.googlesyndication.com/"
+      },
+      {
+        "id": "hd-rnd-xandr",
+        "name": "Random name under Xandr (adnxs.com)",
+        "url": "https://*.adnxs.com/"
+      },
+      {
+        "id": "hd-rnd-adobe",
+        "name": "Random name under Adobe Advertising (everesttech.net)",
+        "url": "https://*.everesttech.net/"
+      },
+      {
+        "id": "hd-rnd-appsflyer",
+        "name": "Random name under AppsFlyer SDK (appsflyersdk.com)",
+        "url": "https://*.appsflyersdk.com/"
+      },
+      {
+        "id": "hd-rnd-kochava",
+        "name": "Random name under Kochava (kochava.com)",
+        "url": "https://*.kochava.com/"
+      }
+    ],
     "HTTPS_ONLY": [
       {
         "id": "h-prebid",
@@ -379,11 +551,13 @@
     ]
   },
   "shares": {
-    "AD_NETWORKS": 25,
+    "AD_NETWORKS": 20,
     "TRACKERS": 15,
-    "APP_ADS": 15,
-    "WEB_ADS": 15,
-    "BYPASS": 25,
+    "APP_ADS": 10,
+    "WEB_ADS": 10,
+    "BYPASS": 20,
+    "HIDDEN": 10,
+    "TELEMETRY": 10,
     "HTTPS_ONLY": 5
   }
 }

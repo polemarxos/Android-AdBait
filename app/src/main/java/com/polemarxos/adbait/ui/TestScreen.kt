@@ -118,7 +118,7 @@ fun TestScreen(actions: Actions, vpnOn: Boolean, aspidaInstalled: Boolean, onRep
         if (TestState.running) {
             val p = TestState.progress
             SectionCard(null) {
-                Text(stringResource(R.string.running, p?.done ?: 0, p?.total ?: Runner.plannedIds().size),
+                Text(stringResource(R.string.running, p?.done ?: 0, p?.total ?: Runner.plannedIds(false).size),
                     style = MaterialTheme.typography.titleMedium)
                 if (p == null || p.total == 0) LinearProgressIndicator(Modifier.fillMaxWidth())
                 else LinearProgressIndicator(progress = { p.done.toFloat() / p.total }, modifier = Modifier.fillMaxWidth(),
@@ -127,7 +127,7 @@ fun TestScreen(actions: Actions, vpnOn: Boolean, aspidaInstalled: Boolean, onRep
                     color = MaterialTheme.colorScheme.onSurfaceVariant)
             }
         } else {
-            if (run == null) Text(stringResource(R.string.test_intro, Runner.plannedIds().size), style = MaterialTheme.typography.bodyMedium)
+            if (run == null) Text(stringResource(R.string.test_intro, Runner.plannedIds(false).size), style = MaterialTheme.typography.bodyMedium)
             Button(onClick = { TestState.start(context) }, Modifier.fillMaxWidth().height(52.dp)) {
                 Icon(Icons.Filled.PlayArrow, null)
                 Spacer(Modifier.size(8.dp))

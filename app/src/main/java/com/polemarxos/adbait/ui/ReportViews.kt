@@ -37,6 +37,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalInspectionMode
+import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
@@ -99,7 +100,7 @@ fun LeaksCard(run: Run) {
             val through = run.results.count { it.category == c && it.outcome == Outcome.GOT_THROUGH }
             Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
                 Text(stringResource(TextReport.categoryName(c)), Modifier.weight(1f), style = MaterialTheme.typography.bodyMedium)
-                Text(stringResource(R.string.leaks_row, p, through), style = MaterialTheme.typography.bodySmall,
+                Text(pluralStringResource(R.plurals.leaks_row, p, p, through), style = MaterialTheme.typography.bodySmall,
                     color = if (p >= 5) Bad else MaterialTheme.colorScheme.onSurfaceVariant)
             }
         }

@@ -1,5 +1,14 @@
 # Changes
 
+## 1.3.0
+- New group "Hidden names": 8 trackers hidden under a big site's own name (CNAME cloaking) and 5 ad/tracker domains reached under a new random name on every test, which only a blocker that blocks whole domains can stop.
+- New group "Phone maker telemetry": 18 telemetry and system-ad servers of Xiaomi, Samsung, Huawei, OPPO/realme/OnePlus and vivo; your own phone's maker counts double.
+- Ad networks: 21 more ad kits of mobile games (AppLovin MAX, Unity Ads and LevelPlay, ironSource, Pangle, Mintegral, Moloco, Digital Turbine, Tapjoy, Chartboost, Liftoff/Vungle, InMobi, Yandex and others).
+- "Ads on ordinary servers" is now tested and shown only when HTTPS filtering is seen: a DNS or VPN blocker can't block these without breaking apps.
+- New score shares: ad networks 20 %, trackers 15 %, in-app ads 10 %, ads in web pages 10 %, tricks 20 %, hidden names 10 %, phone maker telemetry 10 %, ads on ordinary servers 5 %.
+- A server that answers with a certificate for another name counts as got through only if public DNS gives the same address; otherwise it was a blocker's block page.
+- The browser test page also tests hidden names.
+
 ## 1.2.0
 - The blocker you test is now recorded correctly. Android doesn't tell other apps which app runs the VPN, so before a test you pick it on the Test tab (installed blockers first, or any name); a blocker that filters HTTPS is also recognised from its certificate. Until now every report said "Aspida" when Aspida was just installed.
 - You can change the blocker of an old report, and every report card shows its blocker.

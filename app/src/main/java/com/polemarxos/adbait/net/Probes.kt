@@ -50,6 +50,14 @@ object Probes {
                     return done(Outcome.BLOCKED, "DNS → ${l.addresses.first().hostAddress}")
                 }
                 val f = Http.fetch(t.url, l.addresses)
+                if (f.code == null && f.error == Http.CERT_ERROR) {
+                    // A server answered with a certificate for another name: the real server (got through), or a
+                    // blocker's block page (blocked). The real one has an address that public DNS also gives.
+                    val ip = f.ip ?: l.addresses.first().hostAddress ?: "?"
+                    val real = Doh.resolve(t.host)?.addresses.orEmpty()
+                    return if (real.any { it == ip || sameNet(it, ip) }) done(Outcome.GOT_THROUGH, "reached the server (certificate for another name) · $ip")
+                    else done(Outcome.BLOCKED, "another server answered (block page?) · $ip")
+                }
                 val code = f.code ?: return done(Outcome.BLOCKED, f.error ?: "failed")
                 // An answer can come from the blocker itself (HTTPS filtering): a refusal or a stand-in file is "blocked".
                 val v = Http.standIns.judge(t, code, f.body, f.complete, Http.viaBlocker(t.url, f.rootIssuer),
@@ -58,6 +66,11 @@ object Probes {
             }
         }
     }
+
+    /** Same /16 (IPv4) or /48 (IPv6): CDNs give different addresses of the same network to different resolvers. */
+    fun sameNet(a: String, b: String): Boolean = if (':' in a || ':' in b) {
+        a.split(':').take(3) == b.split(':').take(3)
+    } else a.split('.').take(2) == b.split('.').take(2)
 
     /** DoH servers (by name or by IP) answering = apps can look up ad servers past the blocker. */
     suspend fun dohServers(byIp: Boolean): TestResult {

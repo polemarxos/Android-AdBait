@@ -14,6 +14,8 @@ data class Target(
     val check: String? = null,
     val setup: String? = null,
     val img: Pair<Int, Int>? = null,
+    /** Phone makers whose own telemetry this is (lower case, as in Build.MANUFACTURER). */
+    val vendor: List<String> = emptyList(),
 ) {
     val host: String get() = url.substringAfter("://").substringBefore('/').substringBefore(':')
 }
@@ -57,6 +59,77 @@ object Targets {
         Target("ad-startio", "Start.io", "https://init.startappservice.com/"),
         Target("ad-smaato", "Smaato", "https://soma.smaato.net/"),
         Target("ad-mintegral", "Mintegral", "https://analytics.rayjump.com/"),
+        // Ad kits of mobile games (checked 22 Dec 2026: all in AdGuard DNS filter, OISD and HaGeZi Pro).
+        Target("ad-max", "AppLovin MAX (games)", "https://ms.applovin.com/"),
+        Target("ad-unity-cfg", "Unity Ads settings (games)", "https://config.unityads.unity3d.com/"),
+        Target("ad-levelplay", "Unity LevelPlay mediation (games)", "https://o-sdk.mediation.unity3d.com/"),
+        Target("ad-is-ssp", "ironSource ads (games)", "https://outcome-ssp.supersonicads.com/"),
+        Target("ad-pangle", "Pangle by TikTok (games)", "https://api16-access-ttp.tiktokpangle.us/"),
+        Target("ad-mintegral-cfg", "Mintegral settings (games)", "https://setting.rayjump.com/"),
+        Target("ad-moloco", "Moloco (games)", "https://sdkapi.dsp-api.moloco.com/"),
+        Target("ad-dt", "Digital Turbine / Fyber (games)", "https://wv.inner-active.mobi/"),
+        Target("ad-yandex-mob", "Yandex Mobile Ads", "https://mobile.yandexadexchange.net/"),
+        Target("ad-verve", "Verve / PubNative", "https://api.pubnative.net/"),
+        Target("ad-tapjoy", "Tapjoy offerwall (games)", "https://ws.tapjoyads.com/"),
+        Target("ad-kidoz", "Kidoz (kids' games)", "https://sdk-api.kidoz.net/"),
+        Target("ad-chartboost-ads", "Chartboost ads (games)", "https://da.chartboost.com/"),
+        Target("ad-vungle-cfg", "Liftoff / Vungle settings", "https://config.ads.vungle.com/"),
+        Target("ad-inmobi-sdk", "InMobi app ads", "https://sdkm.w.inmobi.com/"),
+        Target("ad-amazon-mob", "Amazon app ads", "https://mads.amazon-adsystem.com/"),
+        Target("ad-liftoff", "Liftoff impressions", "https://impression-east.liftoff.io/"),
+        Target("ad-mobfox", "MobFox", "https://my.mobfox.com/"),
+        Target("ad-bidmachine", "BidMachine", "https://api.bidmachine.io/"),
+        Target("ad-appodeal", "Appodeal (games)", "https://a.appbaqend.com/"),
+        Target("ad-admost", "AdMost mediation (games)", "https://med-api.admost.com/"),
+    )
+
+    /**
+     * Trackers under the site's own name (CNAME cloaking): the name points to a tracker company.
+     * A blocker blocks them by the cloaking list, or by following the CNAME to the tracker. Checked 22 Dec 2026.
+     */
+    val cloaked = listOf(
+        Target("hd-adobe", "Adobe Analytics as smetrics.cnn.com", "https://smetrics.cnn.com/"),
+        Target("hd-adobe-dc", "Adobe Experience Platform as sa.adidas.at", "https://sa.adidas.at/"),
+        Target("hd-eulerian", "Eulerian as ea.carrefour.fr", "https://ea.carrefour.fr/"),
+        Target("hd-commanders", "Commanders Act as data.decathlon.fr", "https://data.decathlon.fr/"),
+        Target("hd-wizaly", "Wizaly as tk.airfrance.be", "https://tk.airfrance.be/"),
+        Target("hd-webtrekk", "Mapp / Webtrekk as wt.generali.de", "https://wt.generali.de/"),
+        Target("hd-stape", "Stape (server-side tags) as data.axa.de", "https://data.axa.de/"),
+        Target("hd-etracker", "etracker as tracking.360products.de", "https://tracking.360products.de/"),
+    )
+
+    /**
+     * A new random name under an ad or tracker domain on every test ("*" is replaced): only a blocker that blocks
+     * the whole domain stops it, not one that lists known names only. These domains answer for any name.
+     */
+    val wildcard = listOf(
+        Target("hd-rnd-google", "Random name under Google's ad frames", "https://*.safeframe.googlesyndication.com/"),
+        Target("hd-rnd-xandr", "Random name under Xandr (adnxs.com)", "https://*.adnxs.com/"),
+        Target("hd-rnd-adobe", "Random name under Adobe Advertising (everesttech.net)", "https://*.everesttech.net/"),
+        Target("hd-rnd-appsflyer", "Random name under AppsFlyer SDK (appsflyersdk.com)", "https://*.appsflyersdk.com/"),
+        Target("hd-rnd-kochava", "Random name under Kochava (kochava.com)", "https://*.kochava.com/"),
+    )
+
+    /** Data the phone itself sends to its maker (HaGeZi native lists, also in AdGuard DNS filter / OISD). */
+    val telemetry = listOf(
+        Target("tm-mi-track", "Xiaomi tracking", "https://tracking.miui.com/", vendor = XIAOMI),
+        Target("tm-mi-track-intl", "Xiaomi tracking (global)", "https://tracking.intl.miui.com/", vendor = XIAOMI),
+        Target("tm-mi-stat", "Xiaomi usage statistics", "https://data.mistat.xiaomi.com/", vendor = XIAOMI),
+        Target("tm-mi-stat-intl", "Xiaomi usage statistics (global)", "https://data.mistat.intl.xiaomi.com/", vendor = XIAOMI),
+        Target("tm-mi-ads", "Xiaomi system ads", "https://api.ad.xiaomi.com/", vendor = XIAOMI),
+        Target("tm-mi-ads-intl", "Xiaomi system ads settings (global)", "https://sdkconfig.ad.intl.xiaomi.com/", vendor = XIAOMI),
+        Target("tm-sam-ads", "Samsung Ads", "https://config.samsungads.com/", vendor = SAMSUNG),
+        Target("tm-sam-diag", "Samsung diagnostics", "https://dc.di.atlas.samsung.com/", vendor = SAMSUNG),
+        Target("tm-sam-bigdata", "Samsung analytics", "https://analytics.bigdata.samsung.com/", vendor = SAMSUNG),
+        Target("tm-sam-metrics", "Samsung metrics", "https://smetrics.samsung.com/", vendor = SAMSUNG),
+        Target("tm-hw-metrics", "Huawei metrics", "https://metrics.data.hicloud.com/", vendor = HUAWEI),
+        Target("tm-hw-log", "Huawei log service", "https://logservice.hicloud.com/", vendor = HUAWEI),
+        Target("tm-hw-ads", "Huawei system ads", "https://adx-dre.op.hicloud.com/", vendor = HUAWEI),
+        Target("tm-oppo-ads", "OPPO / realme / OnePlus ads", "https://adx.ads.heytapmobi.com/", vendor = OPPO),
+        Target("tm-oppo-adfs", "OPPO ad files", "https://adsfs.oppomobile.com/", vendor = OPPO),
+        Target("tm-oppo-dc", "OPPO data collection", "https://dragate-sg.dc.oppomobile.com/", vendor = OPPO),
+        Target("tm-vivo-stat", "vivo statistics", "https://eu-stsdk.vivoglobal.com/", vendor = VIVO),
+        Target("tm-vivo-ads", "vivo system ads", "https://ex-adreq-asia.vivoglobal.com/", vendor = VIVO),
     )
 
     val trackers = listOf(
@@ -104,6 +177,12 @@ object Targets {
         Target("w-ga", "Google Analytics in a web page", "https://www.google-analytics.com/analytics.js", check = """typeof gaplugins==='object'"""),
         Target("w-gtm", "Google Tag Manager in a web page", "https://www.googletagmanager.com/gtag/js", check = """typeof google_tag_manager==='object'&&typeof google_tag_data==='object'&&!!google_tag_data.tidr"""),
     )
+
+    private val XIAOMI get() = listOf("xiaomi", "redmi", "poco")
+    private val SAMSUNG get() = listOf("samsung")
+    private val HUAWEI get() = listOf("huawei", "honor")
+    private val OPPO get() = listOf("oppo", "realme", "oneplus")
+    private val VIVO get() = listOf("vivo", "iqoo")
 
     /** The ad server the bypass tests try to reach in other ways. */
     const val BYPASS_HOST = "pagead2.googlesyndication.com"
