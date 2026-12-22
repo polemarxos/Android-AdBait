@@ -100,14 +100,16 @@ object Targets {
 
     /**
      * A new random name under an ad or tracker domain on every test ("*" is replaced): only a blocker that blocks
-     * the whole domain stops it, not one that lists known names only. These domains answer for any name.
+     * the whole domain stops it, not one that lists known names only. These domains answer for any name, and
+     * AdGuard DNS filter plus at least one more big list (EasyPrivacy, HaGeZi Pro, OISD, Peter Lowe) block the whole
+     * domain (||domain^). Checked 22 Dec 2026.
      */
     val wildcard = listOf(
         Target("hd-rnd-google", "Random name under Google's ad frames", "https://*.safeframe.googlesyndication.com/"),
         Target("hd-rnd-xandr", "Random name under Xandr (adnxs.com)", "https://*.adnxs.com/"),
         Target("hd-rnd-adobe", "Random name under Adobe Advertising (everesttech.net)", "https://*.everesttech.net/"),
-        Target("hd-rnd-appsflyer", "Random name under AppsFlyer SDK (appsflyersdk.com)", "https://*.appsflyersdk.com/"),
-        Target("hd-rnd-kochava", "Random name under Kochava (kochava.com)", "https://*.kochava.com/"),
+        Target("hd-rnd-adsmeasurement", "Random name under ad measurement (adsmeasurement.com)", "https://*.adsmeasurement.com/"),
+        Target("hd-rnd-voluum", "Random name under Voluum ad tracking (trackvoluum.com)", "https://*.trackvoluum.com/"),
     )
 
     /** Data the phone itself sends to its maker (HaGeZi native lists, also in AdGuard DNS filter / OISD). */
@@ -137,7 +139,6 @@ object Targets {
         Target("tr-gtm", "Google Tag Manager", "https://www.googletagmanager.com/gtag/js", check = """typeof google_tag_manager==='object'&&typeof google_tag_data==='object'&&!!google_tag_data.tidr"""),
         Target("tr-firebase", "Firebase Analytics", "https://app-measurement.com/"),
         Target("tr-crashlytics", "Crashlytics settings", "https://settings.crashlytics.com/"),
-        Target("tr-fbpixel", "Meta Pixel", "https://connect.facebook.net/en_US/fbevents.js", check = """typeof fbq.callMethod==='function'""", setup = "fb"),
         Target("tr-branch", "Branch", "https://api2.branch.io/"),
         Target("tr-adjust", "Adjust", "https://app.adjust.com/"),
         Target("tr-appsflyer", "AppsFlyer", "https://inapps.appsflyer.com/"),
@@ -155,8 +156,12 @@ object Targets {
         Target("tr-onesignal", "OneSignal", "https://onesignal.com/api/v1/sync/"),
     )
 
-    /** Ad scripts on ordinary servers: only HTTPS filtering (by URL path) can block these. */
+    /**
+     * Ad scripts on ordinary servers: only HTTPS filtering (by URL path) can block these. The lists don't block
+     * connect.facebook.net as a whole (Facebook Login, Like/Share buttons and comments load from it), only fbevents.js.
+     */
     val httpsOnly = listOf(
+        Target("h-fbpixel", "Meta Pixel (fbevents.js on connect.facebook.net)", "https://connect.facebook.net/en_US/fbevents.js", check = """typeof fbq.callMethod==='function'""", setup = "fb"),
         Target("h-prebid", "Prebid.js on jsDelivr", "https://cdn.jsdelivr.net/npm/prebid.js@11.60.0/dist/chunks/prebid-core.js", check = """typeof pbjsChunk==='object'"""),
         Target("h-fab", "Anti-adblock script (FuckAdBlock)", "https://cdn.jsdelivr.net/npm/fuckadblock@3.2.1/fuckadblock.js", check = """typeof FuckAdBlock==='function'&&String(FuckAdBlock).length>200"""),
         Target("h-bab", "Anti-adblock script (BlockAdBlock)", "https://cdn.jsdelivr.net/npm/blockadblock@3.2.1/blockadblock.js", check = """typeof BlockAdBlock==='function'&&String(BlockAdBlock).length>200"""),
@@ -173,7 +178,6 @@ object Targets {
         Target("w-taboola", "Taboola widget", "https://cdn.taboola.com/libtrc/loader.js", check = """typeof TRC==='object'"""),
         Target("w-mgid", "MGID widget", "https://jsc.mgid.com/"),
         Target("w-popads", "Pop-under ads", "https://c1.popads.net/pop.js", check = """typeof _pao==='object'&&typeof detectZoom==='object'"""),
-        Target("w-fbpixel", "Meta Pixel in a web page", "https://connect.facebook.net/en_US/fbevents.js", check = """typeof fbq.callMethod==='function'""", setup = "fb"),
         Target("w-ga", "Google Analytics in a web page", "https://www.google-analytics.com/analytics.js", check = """typeof gaplugins==='object'"""),
         Target("w-gtm", "Google Tag Manager in a web page", "https://www.googletagmanager.com/gtag/js", check = """typeof google_tag_manager==='object'&&typeof google_tag_data==='object'&&!!google_tag_data.tidr"""),
     )

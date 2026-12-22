@@ -54,7 +54,7 @@ import androidx.compose.ui.unit.dp
 object Demo {
     val now: Long = Calendar.getInstance().apply { set(2026, 11, 21, 19, 30, 0) }.timeInMillis
     private val through = setOf("ad-taboola", "ad-mgid", "tr-clarity", "tr-onesignal", "w-mgid", "b-doh-name", "b-dot",
-        "b-quic", "hd-wizaly", "hd-rnd-kochava", "hd-rnd-appsflyer", "tm-mi-stat-intl", "tm-sam-ads", "tm-vivo-stat")
+        "b-quic", "hd-wizaly", "hd-rnd-voluum", "hd-rnd-adsmeasurement", "tm-mi-stat-intl", "tm-sam-ads", "tm-vivo-stat")
 
     private fun res(id: String, c: Category, name: String, target: String, fix: Fix, w: Int = 1): TestResult {
         val o = when {

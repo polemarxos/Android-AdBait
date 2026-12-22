@@ -23,13 +23,13 @@ Works with any blocker: VPN ad blockers (Aspida, AdGuard, Blokada, NetGuard, Ret
 | Group | Share of score | What |
 |---|---|---|
 | Ad networks | 20 % | 50 ad servers (Google, Amazon, Criteo, Taboola, Outbrain…) and the ad kits of mobile games (AppLovin MAX, Unity Ads and LevelPlay, ironSource, Pangle, Mintegral, Moloco, Digital Turbine, Tapjoy, Chartboost, Liftoff/Vungle, InMobi, Yandex…) |
-| Trackers | 15 % | 20 analytics and tracking servers (Google Analytics, Firebase, Meta Pixel, AppsFlyer, Adjust…) |
+| Trackers | 15 % | 19 analytics and tracking servers (Google Analytics, Firebase, TikTok Pixel, AppsFlyer, Adjust…) |
 | In-app ads | 10 % | Full-screen and rewarded test ads from the Google Mobile Ads SDK, the ad kit most apps use |
-| Ads in web pages | 10 % | 12 ads in a WebView (Chromium's own network stack, which may also use QUIC); ad scripts really run, each in a closed frame |
+| Ads in web pages | 10 % | 11 ads in a WebView (Chromium's own network stack, which may also use QUIC); ad scripts really run, each in a closed frame |
 | Tricks to get past the blocker | 20 % | see below |
-| Hidden names | 10 % | 8 trackers under a big site's own name (CNAME cloaking: Adobe, Eulerian, Commanders Act, Wizaly, Mapp, Stape, etracker) and 5 ad/tracker domains reached under a **new random name** on every test (Google ad frames, Xandr, Adobe Advertising, AppsFlyer, Kochava) |
+| Hidden names | 10 % | 8 trackers under a big site's own name (CNAME cloaking: Adobe, Eulerian, Commanders Act, Wizaly, Mapp, Stape, etracker) and 5 ad/tracker domains reached under a **new random name** on every test (Google ad frames, Xandr, Adobe Advertising, adsmeasurement.com, Voluum) |
 | Phone maker telemetry | 10 % | 18 telemetry and system-ad servers of Xiaomi, Samsung, Huawei, OPPO/realme/OnePlus and vivo; your own phone's maker counts double |
-| Ads on ordinary servers | 5 % | Ad and anti-adblock scripts on a public CDN. **Only tested and shown when HTTPS filtering is seen**: a DNS/VPN blocker can't block them without breaking apps, and since Android 7 normal apps don't trust the certificate HTTPS filtering needs |
+| Ads on ordinary servers | 5 % | Ad and anti-adblock scripts on a public CDN, and the Meta Pixel file fbevents.js (the lists don't block connect.facebook.net as a whole: Facebook Login, Like/Share buttons and comments load from it). **Only tested and shown when HTTPS filtering is seen**: a DNS/VPN blocker can't block them without breaking apps, and since Android 7 normal apps don't trust the certificate HTTPS filtering needs |
 
 Every new address was checked on 22 Dec 2026: it exists, and AdGuard DNS filter, OISD or HaGeZi (Pro, or its "native" phone-maker lists) block it, so a good blocker can reach 100.
 
@@ -51,7 +51,7 @@ A test counts as **blocked** when the name lookup answers 0.0.0.0 / 127.x / a lo
 - **Ad scripts in web pages** run for real, each alone in a closed frame, and count as got through only when they leave a fingerprint that only the real script makes. Every fingerprint is checked against all stand-in files of uBlock Origin and AdGuard: none of them makes it true.
 - **DoubleClick** is tested with its 16×16 icon: blockers answer every other DoubleClick request with an empty file, and the stand-in pictures are 1×1, 2×2, 3×2 or 32×32. `ad_status.js` is not tested: a stand-in does exactly what the real file does.
 - **Xandr** is tested with its ad script `ast.js` (AdGuard answers every adnxs.com request with an empty file), **PropellerAds** with `robots.txt` (uBlock filters answer exactly `propellerads.com/` with an empty file; the lists block the rest of the domain without any stand-in).
-- **Hidden names**: a tracker under a site's own name is stopped by the AdGuard list of CNAME-cloaked trackers or by a blocker that follows the CNAME to the tracker. A random name under an ad domain is new on every test, so only a blocker that blocks the whole domain (with all its sub-names) stops it, not one that knows listed names only.
+- **Hidden names**: a tracker under a site's own name is stopped by the AdGuard list of CNAME-cloaked trackers or by a blocker that follows the CNAME to the tracker. A random name under an ad domain is new on every test, so only a blocker that blocks the whole domain (with all its sub-names) stops it, not one that knows listed names only. Each of these domains answers DNS for any name, and AdGuard DNS filter plus at least one of EasyPrivacy, HaGeZi Pro, OISD and Peter Lowe block it whole (`||domain^`).
 - **Certificate for another name**: when a server answers with a certificate that isn't valid for the name, it is the real server (got through) only if public DNS over HTTPS gives the same address (or one in the same network); otherwise it was a blocker's block page (blocked).
 - Names that no longer exist anywhere (checked with DNS over HTTPS) are **skipped**, not counted against the blocker.
 - Before the test, two normal sites must load. With no internet, the test stops instead of giving a false score.

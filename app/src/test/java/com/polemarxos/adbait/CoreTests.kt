@@ -126,7 +126,7 @@ class CoreTests {
         val text = com.polemarxos.adbait.export.AiReport.build(ctx, Demo.run)
         assertTrue(text.contains("## Got through (14)"))
         assertTrue(text.contains("CNAME cloaking") && text.contains("random 10-letter name") && text.contains("weight 2 when it is"))
-        assertTrue(text.contains("k3x9q2m7ab.kochava.com"))
+        assertTrue(text.contains("k3x9q2m7ab.trackvoluum.com"))
         assertTrue(text.contains("https://cdn.taboola.com/"))
         assertTrue(text.contains("Version Negotiation"))
         assertTrue(text.contains("[b-ipv6]"))
@@ -288,7 +288,7 @@ class CoreTests {
         assertEquals(1, Runner.telemetryWeight(mi, "samsung"))
         // HTTPS-only tests only with HTTPS filtering.
         assertFalse(Runner.plannedIds(false).any { it.startsWith("h-") })
-        assertEquals(3, Runner.plannedIds(true).count { it.startsWith("h-") })
+        assertEquals(4, Runner.plannedIds(true).count { it.startsWith("h-") })
         assertTrue(com.polemarxos.adbait.net.Probes.sameNet("34.120.23.240", "34.120.88.80"))
         assertFalse(com.polemarxos.adbait.net.Probes.sameNet("34.120.23.240", "45.90.28.1"))
     }

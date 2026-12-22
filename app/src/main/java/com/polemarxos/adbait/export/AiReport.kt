@@ -76,7 +76,8 @@ object AiReport {
         r.category == Category.HIDDEN && r.id.startsWith("hd-rnd") ->
             "A new random 10-letter name under the domain on every test (here ${r.target}): the domain answers DNS for any name. " +
                 "Same check as below (system DNS, then HTTPS GET). Got through = the blocker only knows listed names, " +
-                "not the whole domain (no wildcard/parent-domain blocking). " + SITE_RULES
+                "not the whole domain (no wildcard/parent-domain blocking). Every domain used is blocked whole (||domain^) by " +
+                "AdGuard DNS filter and at least one of EasyPrivacy, HaGeZi Pro, OISD, Peter Lowe. " + SITE_RULES
         r.category == Category.HIDDEN ->
             "CNAME cloaking: a first-party name of the site that is a CNAME to a tracker company. Blocked by the AdGuard CNAME " +
                 "disguised-trackers list or by following the CNAME chain to the tracker (CNAME uncloaking). " + SITE_RULES
@@ -187,7 +188,9 @@ object AiReport {
             sb.appendLine("- ${groupName(c)}: ${method(TestResult(id, c, "", "", Outcome.BLOCKED, ""))}")
         }
         sb.appendLine("- Trackers and ad scripts on clean servers: same method as ad networks. Ad scripts on clean servers " +
-            "(cdn.jsdelivr.net) are only tested and counted when HTTPS filtering was seen: a DNS/VPN blocker can't block them " +
+            "(cdn.jsdelivr.net, and Meta Pixel fbevents.js on connect.facebook.net, which the lists don't block as a whole because " +
+            "Facebook Login, Like/Share buttons and comments load from it) are only tested and counted when HTTPS filtering was seen: " +
+            "a DNS/VPN blocker can't block them " +
             "without breaking apps, and since Android 7 normal apps don't trust user-installed certificates anyway.")
         sb.appendLine("- Before testing, two normal sites (www.gstatic.com/generate_204, www.wikipedia.org) must load; otherwise the test stops as offline.")
         return sb.toString()

@@ -4,8 +4,8 @@ plugins {
     id("org.jetbrains.kotlin.plugin.compose")
 }
 
-val appVersion = "1.3.1"
-val appVersionCode = 10202
+val appVersion = "1.3.2"
+val appVersionCode = 10203
 
 android {
     namespace = "com.polemarxos.adbait"

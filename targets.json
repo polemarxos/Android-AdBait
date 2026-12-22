@@ -1,6 +1,6 @@
 {
   "app": "AdBait",
-  "version": "1.3.1",
+  "version": "1.3.2",
   "controls": [
     {
       "id": "c-gstatic",
@@ -302,13 +302,6 @@
         "url": "https://settings.crashlytics.com/"
       },
       {
-        "id": "tr-fbpixel",
-        "name": "Meta Pixel",
-        "url": "https://connect.facebook.net/en_US/fbevents.js",
-        "check": "typeof fbq.callMethod==='function'",
-        "setup": "fb"
-      },
-      {
         "id": "tr-branch",
         "name": "Branch",
         "url": "https://api2.branch.io/"
@@ -443,13 +436,6 @@
         "check": "typeof _pao==='object'&&typeof detectZoom==='object'"
       },
       {
-        "id": "w-fbpixel",
-        "name": "Meta Pixel in a web page",
-        "url": "https://connect.facebook.net/en_US/fbevents.js",
-        "check": "typeof fbq.callMethod==='function'",
-        "setup": "fb"
-      },
-      {
         "id": "w-ga",
         "name": "Google Analytics in a web page",
         "url": "https://www.google-analytics.com/analytics.js",
@@ -519,17 +505,24 @@
         "url": "https://*.everesttech.net/"
       },
       {
-        "id": "hd-rnd-appsflyer",
-        "name": "Random name under AppsFlyer SDK (appsflyersdk.com)",
-        "url": "https://*.appsflyersdk.com/"
+        "id": "hd-rnd-adsmeasurement",
+        "name": "Random name under ad measurement (adsmeasurement.com)",
+        "url": "https://*.adsmeasurement.com/"
       },
       {
-        "id": "hd-rnd-kochava",
-        "name": "Random name under Kochava (kochava.com)",
-        "url": "https://*.kochava.com/"
+        "id": "hd-rnd-voluum",
+        "name": "Random name under Voluum ad tracking (trackvoluum.com)",
+        "url": "https://*.trackvoluum.com/"
       }
     ],
     "HTTPS_ONLY": [
+      {
+        "id": "h-fbpixel",
+        "name": "Meta Pixel (fbevents.js on connect.facebook.net)",
+        "url": "https://connect.facebook.net/en_US/fbevents.js",
+        "check": "typeof fbq.callMethod==='function'",
+        "setup": "fb"
+      },
       {
         "id": "h-prebid",
         "name": "Prebid.js on jsDelivr",
