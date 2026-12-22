@@ -45,7 +45,7 @@ private fun Choice(label: String, selected: Boolean, onClick: () -> Unit) {
 }
 
 @Composable
-fun SettingsScreen(actions: Actions, language: String) {
+fun SettingsScreen(actions: Actions, language: String, aspidaInstalled: Boolean = false) {
     val s by Prefs.settings.collectAsState()
     var log by remember { mutableStateOf<String?>(null) }
     Column(
@@ -69,6 +69,7 @@ fun SettingsScreen(actions: Actions, language: String) {
             }
             OutlinedButton(onClick = actions::checkUpdates) { Text(stringResource(R.string.check_updates)) }
         }
+        AspidaCard(actions, aspidaInstalled)
         SectionCard(stringResource(R.string.about)) {
             Text(stringResource(R.string.version, BuildConfig.VERSION_NAME), style = MaterialTheme.typography.titleSmall)
             Text(stringResource(R.string.about_text), style = MaterialTheme.typography.bodyMedium)

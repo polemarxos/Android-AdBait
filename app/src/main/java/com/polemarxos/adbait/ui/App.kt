@@ -73,7 +73,7 @@ fun App(actions: Actions, language: String, aspidaInstalled: Boolean, startTab: 
                 // The ads only load after the warning was accepted.
                 Tab.ADS -> if (settings.warningAccepted) AdsScreen(actions) { r, ai -> report = r to ai }
                 Tab.REPORTS -> ReportsScreen(actions) { TestState.view(it); tab = Tab.TEST }
-                Tab.SETTINGS -> SettingsScreen(actions, language)
+                Tab.SETTINGS -> SettingsScreen(actions, language, aspidaInstalled)
             }
         }
     }

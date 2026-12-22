@@ -87,6 +87,10 @@ How the browser test decides:
 
 The page reads [`targets.json`](targets.json) from this repository every time it opens, so it always uses the app's current lists. A unit test rewrites `targets.json` whenever the app's lists change. The page source is [`web/index.template.html`](web/index.template.html).
 
+## Recommended blocker
+
+AdBait recommends [Aspida](https://polemarxos.github.io/en/app/aspida/) for Android: a free firewall, ad blocker and WireGuard VPN in one app, without root. The Test and Settings tabs and the browser test page link to it (or open it, if it is installed).
+
 ## Privacy
 
 - No account, no analytics, nothing sent anywhere: reports stay on the phone until you share them.

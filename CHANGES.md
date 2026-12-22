@@ -1,5 +1,8 @@
 # Changes
 
+## 1.3.3
+- Recommends Aspida, a free firewall, ad blocker and VPN for Android, with a link to it on the Test and Settings tabs (or a button that opens it, if it is installed). The browser test page recommends it too.
+
 ## 1.3.2
 - Meta Pixel (fbevents.js on connect.facebook.net) moved from Trackers and Ads in web pages to "Ads on ordinary servers": the big lists block only that file, not the whole server, because Facebook Login, Like/Share buttons and comments load from it. Only HTTPS filtering can block it.
 - Hidden names: the random names under appsflyersdk.com and kochava.com were replaced by adsmeasurement.com and trackvoluum.com (Voluum). A random-name test now only uses domains that answer DNS for any name and that AdGuard DNS filter plus at least one more big list (EasyPrivacy, HaGeZi Pro, OISD, Peter Lowe) block as a whole.

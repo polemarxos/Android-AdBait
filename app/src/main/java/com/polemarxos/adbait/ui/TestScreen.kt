@@ -137,6 +137,7 @@ fun TestScreen(actions: Actions, vpnOn: Boolean, aspidaInstalled: Boolean, onRep
         }
 
         if (run != null) RunView(run, onReport)
+        if (!TestState.running) AspidaCard(actions, aspidaInstalled)
     }
 }
 

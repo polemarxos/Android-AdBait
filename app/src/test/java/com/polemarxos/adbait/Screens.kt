@@ -192,6 +192,16 @@ class Screens {
                 }
             }
             shot.save("$tag-groups")
+            shot.show(lang, dark, scale) {
+                androidx.compose.material3.Surface {
+                    androidx.compose.foundation.layout.Column(androidx.compose.ui.Modifier.padding(16.dp),
+                        verticalArrangement = androidx.compose.foundation.layout.Arrangement.spacedBy(10.dp)) {
+                        com.polemarxos.adbait.ui.AspidaCard(NoActions, installed = false)
+                        com.polemarxos.adbait.ui.AspidaCard(NoActions, installed = true)
+                    }
+                }
+            }
+            shot.save("$tag-aspida")
             // An older report opened from the Reports tab.
             TestState.view(Demo.older)
             shot.show(lang, dark, scale) { App(NoActions, lang, true, Tab.TEST, vpnOverride = true) }

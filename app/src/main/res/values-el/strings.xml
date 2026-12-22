@@ -180,4 +180,7 @@
         <item quantity="one">−%1$d πόντος · πέρασαν %2$d</item>
         <item quantity="other">−%1$d πόντοι · πέρασαν %2$d</item>
     </plurals>
+    <string name="aspida_title">Προτεινόμενο blocker για Android: Aspida</string>
+    <string name="aspida_text">Δωρεάν firewall, μπλοκάρισμα διαφημίσεων και WireGuard VPN σε μία εφαρμογή, χωρίς root. Κόβει διαφημίσεις και trackers για όλες τις εφαρμογές του κινητού.</string>
+    <string name="get_aspida">Κατέβασε το Aspida</string>
 </resources>

@@ -18,6 +18,7 @@ import androidx.compose.material.icons.automirrored.filled.ArrowBack
 import androidx.compose.material.icons.automirrored.filled.ArrowForward
 import androidx.compose.material.icons.filled.Description
 import androidx.compose.material.icons.filled.History
+import androidx.compose.material.icons.filled.Shield
 import androidx.compose.material.icons.filled.SmartToy
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.HorizontalDivider
@@ -229,5 +230,26 @@ private fun RunHead(run: Run, label: Int, modifier: Modifier) {
         Text(run.env.blocker ?: "—", style = MaterialTheme.typography.bodySmall, fontWeight = FontWeight.Medium,
             textAlign = androidx.compose.ui.text.style.TextAlign.Center)
         Spacer(Modifier.width(1.dp))
+    }
+}
+
+/** Aspida's page on the apps site, in the app's language. */
+fun aspidaUrl(language: String) =
+    if (language == "el") "https://polemarxos.github.io/app/aspida/" else "https://polemarxos.github.io/en/app/aspida/"
+
+/** Recommends Aspida as the ad blocker for the phone, with a link to it (or a button that opens it). */
+@Composable
+fun AspidaCard(actions: Actions, installed: Boolean) {
+    val language = androidx.compose.ui.platform.LocalConfiguration.current.locales[0].language
+    SectionCard(null) {
+        Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(10.dp)) {
+            Icon(androidx.compose.material.icons.Icons.Filled.Shield, null, tint = MaterialTheme.colorScheme.primary)
+            Text(stringResource(R.string.aspida_title), style = MaterialTheme.typography.titleSmall, fontWeight = FontWeight.SemiBold)
+        }
+        Text(stringResource(R.string.aspida_text), style = MaterialTheme.typography.bodyMedium)
+        Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+            if (installed) OutlinedButton(onClick = actions::openAspida) { Text(stringResource(R.string.open_aspida)) }
+            else OutlinedButton(onClick = { actions.openUrl(aspidaUrl(language)) }) { Text(stringResource(R.string.get_aspida)) }
+        }
     }
 }

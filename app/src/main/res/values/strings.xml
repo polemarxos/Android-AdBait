@@ -180,4 +180,7 @@
         <item quantity="one">−%1$d point · %2$d got through</item>
         <item quantity="other">−%1$d points · %2$d got through</item>
     </plurals>
+    <string name="aspida_title">Recommended ad blocker for Android: Aspida</string>
+    <string name="aspida_text">A free firewall, ad blocker and WireGuard VPN in one app, without root. It blocks ads and trackers for every app on the phone.</string>
+    <string name="get_aspida">Get Aspida</string>
 </resources>
