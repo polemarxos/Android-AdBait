@@ -50,8 +50,11 @@ object Probes {
                     return done(Outcome.BLOCKED, "DNS → ${l.addresses.first().hostAddress}")
                 }
                 val f = Http.fetch(t.url, l.addresses)
-                return if (f.code != null) done(Outcome.GOT_THROUGH, "HTTP ${f.code} · ${f.ip ?: l.addresses.first().hostAddress}")
-                else done(Outcome.BLOCKED, f.error ?: "failed")
+                val code = f.code ?: return done(Outcome.BLOCKED, f.error ?: "failed")
+                // An answer can come from the blocker itself (HTTPS filtering): a refusal or a stand-in file is "blocked".
+                val v = Http.standIns.judge(t, code, f.body, f.complete, Http.viaBlocker(t.url, f.rootIssuer),
+                    f.ip ?: l.addresses.first().hostAddress ?: "?")
+                return done(v.outcome, v.detail)
             }
         }
     }

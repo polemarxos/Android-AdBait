@@ -10,7 +10,13 @@ import org.json.JSONObject
 object TargetsJson {
     fun build(version: String): String {
         fun list(l: List<Target>) = JSONArray().apply {
-            l.forEach { put(JSONObject().put("id", it.id).put("name", it.name).put("url", it.url)) }
+            l.forEach { t ->
+                val o = JSONObject().put("id", t.id).put("name", t.name).put("url", t.url)
+                t.check?.let { o.put("check", it) }
+                t.setup?.let { o.put("setup", it) }
+                t.img?.let { o.put("img", JSONArray().put(it.first).put(it.second)) }
+                put(o)
+            }
         }
         val groups = JSONObject()
             .put("AD_NETWORKS", list(Targets.adNetworks))

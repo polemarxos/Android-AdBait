@@ -1,6 +1,6 @@
 {
   "app": "AdBait",
-  "version": "1.1.0",
+  "version": "1.1.1",
   "controls": [
     {
       "id": "c-gstatic",
@@ -18,27 +18,29 @@
       {
         "id": "ad-adsense",
         "name": "Google AdSense",
-        "url": "https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js"
+        "url": "https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js",
+        "check": "typeof goog_pvsid==='number'&&typeof google_srt==='number'"
       },
       {
         "id": "ad-gpt",
         "name": "Google Ad Manager (GPT)",
-        "url": "https://securepubads.g.doubleclick.net/tag/js/gpt.js"
+        "url": "https://securepubads.g.doubleclick.net/tag/js/gpt.js",
+        "check": "typeof googletag==='object'&&typeof googletag.getEventLog==='function'"
       },
       {
         "id": "ad-dclk",
         "name": "DoubleClick",
-        "url": "https://googleads.g.doubleclick.net/pagead/id"
-      },
-      {
-        "id": "ad-dclk-static",
-        "name": "DoubleClick static",
-        "url": "https://static.doubleclick.net/instream/ad_status.js"
+        "url": "https://googleads.g.doubleclick.net/favicon.ico",
+        "img": [
+          16,
+          16
+        ]
       },
       {
         "id": "ad-gts",
         "name": "Google Tag Services",
-        "url": "https://www.googletagservices.com/tag/js/gpt.js"
+        "url": "https://www.googletagservices.com/tag/js/gpt.js",
+        "check": "typeof googletag==='object'&&typeof googletag.getEventLog==='function'"
       },
       {
         "id": "ad-adservice",
@@ -48,22 +50,26 @@
       {
         "id": "ad-gas",
         "name": "Google Ads conversion",
-        "url": "https://www.googleadservices.com/pagead/conversion.js"
+        "url": "https://www.googleadservices.com/pagead/conversion.js",
+        "check": "'google_conversion_id' in window&&typeof google_tag_data==='object'"
       },
       {
         "id": "ad-amazon",
         "name": "Amazon Ads",
-        "url": "https://c.amazon-adsystem.com/aax2/apstag.js"
+        "url": "https://c.amazon-adsystem.com/aax2/apstag.js",
+        "check": "typeof _aps==='object'&&typeof apstag.renderImp==='function'"
       },
       {
         "id": "ad-adnxs",
         "name": "Xandr / AppNexus",
-        "url": "https://ib.adnxs.com/"
+        "url": "https://acdn.adnxs.com/ast/ast.js",
+        "check": "typeof apntag==='object'&&typeof apntag.getAstVersion==='function'&&/^\\d+\\./.test(apntag.getAstVersion())"
       },
       {
         "id": "ad-criteo",
         "name": "Criteo",
-        "url": "https://static.criteo.net/js/ld/publishertag.js"
+        "url": "https://static.criteo.net/js/ld/publishertag.js",
+        "check": "typeof Criteo==='object'&&typeof Criteo.RequestBids==='function'"
       },
       {
         "id": "ad-taboola",
@@ -73,7 +79,8 @@
       {
         "id": "ad-outbrain",
         "name": "Outbrain",
-        "url": "https://widgets.outbrain.com/outbrain.js"
+        "url": "https://widgets.outbrain.com/outbrain.js",
+        "check": "typeof OB_releaseVer==='string'&&typeof OB_PROXY==='object'"
       },
       {
         "id": "ad-pubmatic",
@@ -103,7 +110,7 @@
       {
         "id": "ad-propeller",
         "name": "PropellerAds",
-        "url": "https://propellerads.com/"
+        "url": "https://propellerads.com/robots.txt"
       },
       {
         "id": "ad-mgid",
@@ -170,12 +177,14 @@
       {
         "id": "tr-ga",
         "name": "Google Analytics",
-        "url": "https://www.google-analytics.com/analytics.js"
+        "url": "https://www.google-analytics.com/analytics.js",
+        "check": "typeof gaplugins==='object'"
       },
       {
         "id": "tr-gtm",
         "name": "Google Tag Manager",
-        "url": "https://www.googletagmanager.com/gtag/js"
+        "url": "https://www.googletagmanager.com/gtag/js",
+        "check": "typeof google_tag_manager==='object'&&typeof google_tag_data==='object'&&!!google_tag_data.tidr"
       },
       {
         "id": "tr-firebase",
@@ -190,7 +199,9 @@
       {
         "id": "tr-fbpixel",
         "name": "Meta Pixel",
-        "url": "https://connect.facebook.net/en_US/fbevents.js"
+        "url": "https://connect.facebook.net/en_US/fbevents.js",
+        "check": "typeof fbq.callMethod==='function'",
+        "setup": "fb"
       },
       {
         "id": "tr-branch",
@@ -240,17 +251,21 @@
       {
         "id": "tr-bing",
         "name": "Microsoft UET",
-        "url": "https://bat.bing.com/bat.js"
+        "url": "https://bat.bing.com/bat.js",
+        "check": "typeof UET==='function'"
       },
       {
         "id": "tr-yandex",
         "name": "Yandex Metrica",
-        "url": "https://mc.yandex.ru/metrika/tag.js"
+        "url": "https://mc.yandex.ru/metrika/tag.js",
+        "check": "typeof Ya==='object'&&!!Ya._metrika"
       },
       {
         "id": "tr-tiktok",
         "name": "TikTok Pixel",
-        "url": "https://analytics.tiktok.com/i18n/pixel/events.js"
+        "url": "https://analytics.tiktok.com/i18n/pixel/events.js",
+        "check": "typeof ttq.instance==='function'",
+        "setup": "tt"
       },
       {
         "id": "tr-clarity",
@@ -272,37 +287,44 @@
       {
         "id": "w-adsense",
         "name": "AdSense in a web page",
-        "url": "https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js"
+        "url": "https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js",
+        "check": "typeof goog_pvsid==='number'&&typeof google_srt==='number'"
       },
       {
         "id": "w-gpt",
         "name": "Google Ad Manager in a web page",
-        "url": "https://securepubads.g.doubleclick.net/tag/js/gpt.js"
+        "url": "https://securepubads.g.doubleclick.net/tag/js/gpt.js",
+        "check": "typeof googletag==='object'&&typeof googletag.getEventLog==='function'"
       },
       {
         "id": "w-ima",
         "name": "Video ads (Google IMA)",
-        "url": "https://imasdk.googleapis.com/js/sdkloader/ima3.js"
+        "url": "https://imasdk.googleapis.com/js/sdkloader/ima3.js",
+        "check": "typeof Goog_AdSense_Lidar_sendVastEvent==='function'"
       },
       {
         "id": "w-amazon",
         "name": "Amazon Ads in a web page",
-        "url": "https://c.amazon-adsystem.com/aax2/apstag.js"
+        "url": "https://c.amazon-adsystem.com/aax2/apstag.js",
+        "check": "typeof _aps==='object'&&typeof apstag.renderImp==='function'"
       },
       {
         "id": "w-criteo",
         "name": "Criteo in a web page",
-        "url": "https://static.criteo.net/js/ld/publishertag.js"
+        "url": "https://static.criteo.net/js/ld/publishertag.js",
+        "check": "typeof Criteo==='object'&&typeof Criteo.RequestBids==='function'"
       },
       {
         "id": "w-outbrain",
         "name": "Outbrain widget",
-        "url": "https://widgets.outbrain.com/outbrain.js"
+        "url": "https://widgets.outbrain.com/outbrain.js",
+        "check": "typeof OB_releaseVer==='string'&&typeof OB_PROXY==='object'"
       },
       {
         "id": "w-taboola",
         "name": "Taboola widget",
-        "url": "https://cdn.taboola.com/libtrc/loader.js"
+        "url": "https://cdn.taboola.com/libtrc/loader.js",
+        "check": "typeof TRC==='object'"
       },
       {
         "id": "w-mgid",
@@ -312,39 +334,47 @@
       {
         "id": "w-popads",
         "name": "Pop-under ads",
-        "url": "https://c1.popads.net/pop.js"
+        "url": "https://c1.popads.net/pop.js",
+        "check": "typeof _pao==='object'&&typeof detectZoom==='object'"
       },
       {
         "id": "w-fbpixel",
         "name": "Meta Pixel in a web page",
-        "url": "https://connect.facebook.net/en_US/fbevents.js"
+        "url": "https://connect.facebook.net/en_US/fbevents.js",
+        "check": "typeof fbq.callMethod==='function'",
+        "setup": "fb"
       },
       {
         "id": "w-ga",
         "name": "Google Analytics in a web page",
-        "url": "https://www.google-analytics.com/analytics.js"
+        "url": "https://www.google-analytics.com/analytics.js",
+        "check": "typeof gaplugins==='object'"
       },
       {
         "id": "w-gtm",
         "name": "Google Tag Manager in a web page",
-        "url": "https://www.googletagmanager.com/gtag/js"
+        "url": "https://www.googletagmanager.com/gtag/js",
+        "check": "typeof google_tag_manager==='object'&&typeof google_tag_data==='object'&&!!google_tag_data.tidr"
       }
     ],
     "HTTPS_ONLY": [
       {
         "id": "h-prebid",
         "name": "Prebid.js on jsDelivr",
-        "url": "https://cdn.jsdelivr.net/npm/prebid.js@11.60.0/dist/chunks/prebid-core.js"
+        "url": "https://cdn.jsdelivr.net/npm/prebid.js@11.60.0/dist/chunks/prebid-core.js",
+        "check": "typeof pbjsChunk==='object'"
       },
       {
         "id": "h-fab",
         "name": "Anti-adblock script (FuckAdBlock)",
-        "url": "https://cdn.jsdelivr.net/npm/fuckadblock@3.2.1/fuckadblock.js"
+        "url": "https://cdn.jsdelivr.net/npm/fuckadblock@3.2.1/fuckadblock.js",
+        "check": "typeof FuckAdBlock==='function'&&String(FuckAdBlock).length>200"
       },
       {
         "id": "h-bab",
         "name": "Anti-adblock script (BlockAdBlock)",
-        "url": "https://cdn.jsdelivr.net/npm/blockadblock@3.2.1/blockadblock.js"
+        "url": "https://cdn.jsdelivr.net/npm/blockadblock@3.2.1/blockadblock.js",
+        "check": "typeof BlockAdBlock==='function'&&String(BlockAdBlock).length>200"
       }
     ]
   },

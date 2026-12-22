@@ -57,7 +57,10 @@ object Demo {
             id == "b-ipv6" -> Outcome.SKIPPED
             else -> Outcome.BLOCKED
         }
-        val d = when (o) {
+        val d = when {
+            id in setOf("ad-gpt", "tr-ga", "w-gtm") -> "replaced by a stand-in (googletagservices_gpt.js)"
+            else -> null
+        } ?: when (o) {
             Outcome.GOT_THROUGH -> "HTTP 200 · 151.101.1.44"
             Outcome.SKIPPED -> "no IPv6 on this network"
             Outcome.BLOCKED -> "DNS → 0.0.0.0"
@@ -67,7 +70,7 @@ object Demo {
 
     val run = Run(
         now,
-        Environment("Xiaomi 17 Ultra", "Android 16 (API 36)", "1.0.0", vpn = true, privateDns = null, httpsFilter = null, aspida = "1.6.3"),
+        Environment("Xiaomi 17 Ultra", "Android 16 (API 36)", BuildConfig.VERSION_NAME, vpn = true, privateDns = null, httpsFilter = null, aspida = "1.6.3"),
         Targets.adNetworks.map { res(it.id, Category.AD_NETWORKS, it.name, it.host, Fix.ADD_LISTS) } +
             Targets.trackers.map { res(it.id, Category.TRACKERS, it.name, it.host, Fix.ADD_LISTS) } +
             listOf(

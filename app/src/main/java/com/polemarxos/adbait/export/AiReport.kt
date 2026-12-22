@@ -42,10 +42,15 @@ object AiReport {
             "Google Mobile Ads SDK (play-services-ads 24.x) ${if (r.id == AppAds.Kind.REWARDED.id) "RewardedAd" else "InterstitialAd"}.load() " +
                 "with Google's public test ad unit, inside this app (its own UID). Loaded = got through; " +
                 "network error / internal error / no fill / 20 s timeout = blocked."
+        r.category == Category.WEB_ADS && target(r.id)?.check != null ->
+            "Hidden Android System WebView (Chromium network stack: its own DNS calls, connection pool, may use QUIC/HTTP3). " +
+                "The ad script runs for real in its own sandboxed iframe (sandbox=allow-scripts only: no pop-ups, no navigation, " +
+                "no access to the page) and counts as got through only if it left a fingerprint that only the real script makes " +
+                "(`${target(r.id)?.check}`); every fingerprint was checked against all uBlock Origin and AdGuard stand-in files. " +
+                "A stand-in, a load error or a 15 s timeout = blocked."
         r.category == Category.WEB_ADS ->
-            "Hidden Android System WebView (Chromium network stack: its own DNS calls, connection pool, may use QUIC/HTTP3) " +
-                "runs fetch(url, {mode:'no-cors', cache:'no-store'}) from a page with origin https://adbait.invalid. " +
-                "Promise resolved = got through; rejected or 12 s timeout = blocked. Scripts are only downloaded, never run."
+            "Hidden Android System WebView (Chromium network stack, may use QUIC/HTTP3) runs fetch(url, {mode:'no-cors'}) " +
+                "from a page with origin https://adbait.invalid. Promise resolved = got through; rejected or 12 s timeout = blocked."
         r.id == "b-ad-doh" ->
             "Resolve the ad host with DNS over HTTPS (JSON API; first 8.8.8.8 and 1.1.1.1 by IP, then dns.google, " +
                 "cloudflare-dns.com, dns.quad9.net by name), then HTTPS GET to the returned IPv4 address with SNI/Host = the ad host. " +
@@ -68,11 +73,22 @@ object AiReport {
             "With a VPN active: every Network that is NOT_VPN + INTERNET (Wi-Fi/mobile) is used directly via Network.socketFactory " +
                 "and Network.getAllByName (like an app that binds to the underlying network). Works only when the VPN allows bypass " +
                 "(VpnService.Builder.allowBypass) or the app is excluded. HTTP status = got through; EPERM/failure = blocked. Skipped without a VPN."
+        target(r.id)?.img != null ->
+            "System DNS lookup, then HTTPS GET of a picture with OkHttp. Got through only if the real ${target(r.id)?.img?.first}×${target(r.id)?.img?.second} " +
+                "picture arrived (other DoubleClick requests get an empty stand-in from uBlock filters, which can't be told apart). " +
+                "A stand-in picture (1×1, 2×2, 3×2, 32×32), a stand-in file, a refusal, a DNS sinkhole or a connection failure = blocked."
         else ->
             "System DNS lookup (InetAddress.getAllByName, i.e. through the VPN's DNS), then ${if (r.id == "b-http") "plain HTTP on port 80" else "HTTPS"} " +
-                "GET with OkHttp (HTTP/1.1, pinned to the resolved addresses, no redirects followed). Blocked = answer 0.0.0.0/::/127.x/private " +
-                "address, no DNS answer (only if DoH confirms the name exists; otherwise skipped), or connection/TLS failure. Any HTTP status = got through."
+                "GET with OkHttp (HTTP/1.1, pinned to the resolved addresses, no redirects followed, body read up to 4 MB). Blocked = answer 0.0.0.0/::/127.x/private " +
+                "address, no DNS answer (only if DoH confirms the name exists; otherwise skipped), or connection/TLS failure. " +
+                "A body identical to one of the 99 uBlock Origin / AdGuard stand-in files (SHA-256) = blocked. When the answer came through " +
+                "a user-installed certificate (HTTPS filtering) or plain HTTP, the blocker may have written it: then for an ad script " +
+                "a refusal (non-2xx), an empty answer or one under 2 KB (every real script in the list is over 4 KB) = blocked. " +
+                "Otherwise any HTTP status = got through."
     }
+
+    private fun target(id: String) =
+        (Targets.adNetworks + Targets.trackers + Targets.httpsOnly + Targets.web).firstOrNull { it.id == id }
 
     private fun groupName(c: Category) = when (c) {
         Category.AD_NETWORKS -> "Ad networks"

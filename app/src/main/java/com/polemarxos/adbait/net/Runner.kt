@@ -18,8 +18,6 @@ import kotlinx.coroutines.awaitAll
 import kotlinx.coroutines.coroutineScope
 import kotlinx.coroutines.sync.Semaphore
 import kotlinx.coroutines.sync.withPermit
-import java.security.KeyStore
-import java.security.cert.X509Certificate
 import java.util.concurrent.atomic.AtomicInteger
 
 /** Runs the whole test. */
@@ -42,6 +40,7 @@ object Runner {
 
     suspend fun run(context: Context, onProgress: (Progress) -> Unit): Result = coroutineScope {
         Doh.clearCache()
+        Http.init(context)
         val (online, rootIssuer) = Probes.controls()
         if (!online) {
             DebugLog.log("Test stopped: control sites not reachable")
@@ -122,12 +121,7 @@ object Runner {
     /** The name of a user-installed certificate that signed the control site = HTTPS filtering is on. */
     private fun httpsFilter(rootIssuer: String?): String? {
         if (rootIssuer == null) return null
-        return runCatching {
-            val ks = KeyStore.getInstance("AndroidCAStore").apply { load(null) }
-            val users = ks.aliases().toList().filter { it.startsWith("user:") }
-                .mapNotNull { (ks.getCertificate(it) as? X509Certificate)?.subjectX500Principal?.name }
-            if (rootIssuer in users) commonName(rootIssuer) else null
-        }.getOrNull()
+        return if (rootIssuer in Http.userCas) commonName(rootIssuer) else null
     }
 
     fun commonName(dn: String): String =

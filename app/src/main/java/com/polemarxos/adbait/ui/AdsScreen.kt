@@ -193,7 +193,7 @@ private fun WebWall() {
                 WebAds.setUp(v, null)
                 v.setBackgroundColor(android.graphics.Color.TRANSPARENT)
                 v.isVerticalScrollBarEnabled = false
-                v.loadDataWithBaseURL(WebAds.BASE, WebAds.page(Targets.web, labels), "text/html", "utf-8", null)
+                v.loadDataWithBaseURL(WebAds.BASE, WebAds.page(ctx, Targets.web, labels), "text/html", "utf-8", null)
             }
         }, onRelease = { it.destroy() }, modifier = Modifier.fillMaxSize())
     }

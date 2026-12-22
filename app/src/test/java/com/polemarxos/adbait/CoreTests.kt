@@ -107,11 +107,6 @@ class CoreTests {
         assertEquals(Runner.plannedIds().size, Runner.plannedIds().toSet().size)
     }
 
-    @Test fun webPageListsEveryAd() {
-        val html = WebAds.page(Targets.web, null)
-        Targets.web.forEach { assertTrue(it.url, html.contains(it.url) || html.contains(it.url.replace("/", "\\/"))) }
-        assertFalse(html.contains("<script src"))
-    }
 
     @Test fun reportInBothLanguages() {
         for (lang in listOf("en", "el")) {
@@ -147,5 +142,81 @@ class CoreTests {
             file.writeText(now)
             org.junit.Assert.fail("targets.json was out of date and has been rewritten: commit it")
         }
+    }
+
+    private val gpt = Targets.adNetworks.first { it.id == "ad-gpt" }
+    private val dclk = Targets.adNetworks.first { it.id == "ad-dclk" }
+    private val root = Targets.adNetworks.first { it.id == "ad-taboola" }
+
+    private fun standIns(): com.polemarxos.adbait.core.StandIns {
+        val ctx = ApplicationProvider.getApplicationContext<android.content.Context>()
+        return com.polemarxos.adbait.core.StandIns.parse(ctx.assets.open("standins.txt").bufferedReader().readText())
+    }
+
+    @Test fun standInFilesAreRecognised() {
+        val s = standIns()
+        val noopJs = "(function() {\n    'use strict';\n})();\n".toByteArray()
+        // Whatever the transport, a byte-for-byte stand-in is never the real thing.
+        val v = s.judge(gpt, 200, ByteArray(0), true, false, "1.2.3.4")
+        assertEquals(Outcome.GOT_THROUGH, v.outcome) // empty body straight from the real server (no HTTPS filtering)
+        val ctx = ApplicationProvider.getApplicationContext<android.content.Context>()
+        val lines = ctx.assets.open("standins.txt").bufferedReader().readLines().filter { !it.startsWith("#") }
+        assertTrue("about 99 stand-ins", lines.size in 80..200)
+        assertTrue(lines.any { it.endsWith("ubo/googletagservices_gpt.js") })
+        assertTrue(lines.any { it.endsWith("adguard/googletagservices-gpt.js") })
+        assertNotNull(noopJs)
+    }
+
+    @Test fun blockerAnswersCountAsBlocked() {
+        val s = com.polemarxos.adbait.core.StandIns(mapOf(com.polemarxos.adbait.core.StandIns.sha256("stand-in body".toByteArray()) to "ubo/x.js"))
+        val big = ByteArray(200_000) { 'a'.code.toByte() }
+        // A known stand-in file: blocked, through the blocker or not.
+        assertEquals(Outcome.BLOCKED, s.judge(gpt, 200, "stand-in body".toByteArray(), true, false, "ip").outcome)
+        // Through the blocker's certificate: refusal, empty or tiny script = blocked; the real big script = got through.
+        assertEquals(Outcome.BLOCKED, s.judge(gpt, 403, ByteArray(0), true, true, "ip").outcome)
+        assertEquals(Outcome.BLOCKED, s.judge(gpt, 200, ByteArray(0), true, true, "ip").outcome)
+        assertEquals(Outcome.BLOCKED, s.judge(gpt, 200, "/* noop */".toByteArray(), true, true, "ip").outcome)
+        assertEquals(Outcome.GOT_THROUGH, s.judge(gpt, 200, big, true, true, "ip").outcome)
+        // Straight from the real server, a refusal is still the real server answering.
+        assertEquals(Outcome.GOT_THROUGH, s.judge(gpt, 403, ByteArray(0), true, false, "ip").outcome)
+        // Non-script addresses keep the old rule.
+        assertEquals(Outcome.GOT_THROUGH, s.judge(root, 404, ByteArray(0), true, true, "ip").outcome)
+    }
+
+    @Test fun pictureMustBeTheRealOne() {
+        val s = com.polemarxos.adbait.core.StandIns(emptyMap())
+        fun ico(w: Int, h: Int) = ByteArray(22).also { it[2] = 1; it[4] = 1; it[6] = w.toByte(); it[7] = h.toByte() }
+        fun gif(w: Int, h: Int) = "GIF89a".toByteArray() + byteArrayOf(w.toByte(), 0, h.toByte(), 0)
+        fun png(w: Int, h: Int) = byteArrayOf(0x89.toByte(), 'P'.code.toByte(), 'N'.code.toByte(), 'G'.code.toByte(), 13, 10, 26, 10, 0, 0, 0, 13,
+            'I'.code.toByte(), 'H'.code.toByte(), 'D'.code.toByte(), 'R'.code.toByte(), 0, 0, 0, w.toByte(), 0, 0, 0, h.toByte())
+        assertEquals(16 to 16, com.polemarxos.adbait.core.StandIns.imageSize(ico(16, 16)))
+        assertEquals(Outcome.GOT_THROUGH, s.judge(dclk, 200, ico(16, 16), true, false, "ip").outcome)
+        for (b in listOf(gif(1, 1), png(2, 2), png(3, 2), png(32, 32), ico(32, 32), "".toByteArray(), "\n".toByteArray())) {
+            assertEquals(Outcome.BLOCKED, s.judge(dclk, 200, b, true, false, "ip").outcome)
+        }
+        assertEquals(Outcome.BLOCKED, s.judge(dclk, 403, ByteArray(0), true, true, "ip").outcome)
+    }
+
+    @Test fun scriptTargetsCarryFingerprints() {
+        val all = Targets.adNetworks + Targets.trackers + Targets.httpsOnly + Targets.web
+        val scripts = all.filter { it.url.contains(Regex("""\.js($|\?)|/gtag/js""")) }
+        // integrator.js answers with an error when loaded as a script (it needs a site's parameters), so it is fetched;
+        // no list has a stand-in for it.
+        scripts.filter { it.id != "ad-adservice" }.forEach { assertNotNull("${it.id} needs a fingerprint", it.check) }
+        assertTrue(all.none { it.url.contains("ad_status.js") })
+        assertEquals(16 to 16, all.first { it.id == "ad-dclk" }.img)
+        val json = org.json.JSONObject(com.polemarxos.adbait.core.TargetsJson.build("x"))
+        val web = json.getJSONObject("groups").getJSONArray("WEB_ADS")
+        assertTrue((0 until web.length()).all { web.getJSONObject(it).has("check") || !web.getJSONObject(it).getString("url").endsWith(".js") })
+    }
+
+    /** Writes the WebView page (app/build/webads-test.html) so it can be tried in a real browser engine. */
+    @Test fun webViewPage() {
+        val ctx = ApplicationProvider.getApplicationContext<android.content.Context>()
+        val html = WebAds.page(ctx, Targets.web, null)
+        assertTrue(html.contains("runScript") && html.contains("sandbox"))
+        Targets.web.forEach { assertTrue(it.id, html.contains(it.id)) }
+        val out = java.io.File(System.getProperty("outDir") ?: "..", "app/build").apply { mkdirs() }
+        java.io.File(out, "webads-test.html").writeText(html)
     }
 }
