@@ -61,6 +61,11 @@ A page full of live ads: three banner sizes, full-screen and rewarded ads (only 
 
 **https://polemarxos.github.io/adbait/** runs the same ad, tracker and ad-script tests in any browser, plus *hidden ad boxes* (element hiding of extensions like uBlock Origin) and *encrypted DNS*. It gives a score, a report and a report for AI, and sends the results nowhere.
 
+How the browser test decides:
+
+- **Known ad and tracker scripts** (19 kinds: AdSense, Google Ad Manager, Google Analytics, Meta Pixel, Amazon, Criteo, Taboola, Outbrain, IMA, Prebid, anti-adblock scripts and more) run for real, each in its own sandboxed frame (`sandbox="allow-scripts"`: no pop-ups, no navigation, no access to the page). A script got through only if it loaded **and** left its real fingerprint (for example `googletag.getEventLog` for Google Ad Manager, `gaplugins` for analytics.js). A harmless stand-in from the blocker (uBlock Origin / AdGuard redirect resources), a load error or a timeout counts as blocked. Other addresses are only fetched.
+- **Hidden ad boxes**: 8 boxes (300×250, inline `display:block`) whose class or id is a generic element-hiding rule (`##selector` with no domain) in EasyList and AdGuard Base: `.adsbox_300x250`, `#ad_slot`, `[id^="div-gpt-ad"]`, `.adsbygoogle-wrapper`, `.ad-banner-container`, `.sponsored-ads`, `#google_ad_slot`, `.advertisement-block`. They are built in a small frame on another domain ([`web/frame/index.html`](web/frame/index.html)), because EasyList and AdGuard turn off generic element hiding on github.io and github.com (`@@||github.io^$generichide`), so on the test page itself no box could ever be hidden. After 3 seconds the frame reports with `postMessage` which boxes were hidden. Until that frame is online, the group is skipped and not counted.
+
 <p align="center">
   <img src="docs/web-1.png" width="400" alt="Browser test, start">
   <img src="docs/web-2.png" width="400" alt="Browser test, results">
