@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex">
+<title>AdBait · hidden ad boxes test frame</title>
+</head>
+<body>
+<!--
+  AdBait browser test: the "hidden ad boxes" check runs here, on a domain that no filter list exempts from
+  generic element hiding (github.io and github.com are exempt in EasyList and AdGuard with $generichide).
+  The test page sends the boxes to build; this page adds them, waits, measures which ones the ad blocker
+  hid, and sends the answer back with postMessage. It only answers its parent window and builds elements
+  with createElement (no HTML from messages).
+-->
+<script>
+addEventListener("message", function (e) {
+  if (e.source !== parent || !e.data || e.data.type !== "adbait-boxes") return;
+  var req = e.data, wait = Math.min(Math.max(Number(req.wait) || 3000, 500), 10000);
+  var made = (req.baits || []).slice(0, 20).map(function (b) {
+    var el = document.createElement(b.tag === "ins" ? "ins" : "div");
+    if (b.cls) el.className = String(b.cls);
+    if (b.eid) el.id = String(b.eid);
+    el.style.cssText = "display:block;width:300px;height:250px";
+    el.textContent = "\u00a0";
+    document.body.appendChild(el);
+    return [b.id, el];
+  });
+  setTimeout(function () {
+    var results = made.map(function (m) {
+      var el = m[1], cs = getComputedStyle(el);
+      var hidden = cs.display === "none" || cs.visibility === "hidden" || el.offsetHeight === 0 || el.offsetParent === null;
+      el.remove();
+      return { id: m[0], hidden: hidden };
+    });
+    parent.postMessage({ type: "adbait-boxes-result", key: req.key, host: location.host, results: results }, e.origin === "null" ? "*" : e.origin);
+  }, wait);
+});
+parent.postMessage({ type: "adbait-frame-ready" }, "*");
+</script>
+</body>
+</html>
