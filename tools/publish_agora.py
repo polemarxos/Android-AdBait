@@ -56,6 +56,8 @@ def main():
     ap.add_argument("--store", required=True)
     ap.add_argument("--apk", required=True)
     ap.add_argument("--dry-run", action="store_true")
+    ap.add_argument("--allow-jump", action="store_true",
+                    help="accept a versionCode that goes up by more than 1 (only when the owner agreed, e.g. 1.1.1 -> 1.2.0)")
     a = ap.parse_args()
     store = os.path.abspath(a.store)
 
@@ -80,7 +82,7 @@ def main():
         sys.exit("apps.json is not in the expected format – not touching it")
     entry = next((x for x in apps if x.get("id") == ID), None)
     if entry is not None:
-        if code != entry["versionCode"] + 1:
+        if code <= entry["versionCode"] or (code != entry["versionCode"] + 1 and not a.allow_jump):
             sys.exit(f"versionCode must go up by exactly 1: store has {entry['versionCode']}, app has {code}")
         if entry["packageName"] != pkg:
             sys.exit("package name changed – never allowed")
